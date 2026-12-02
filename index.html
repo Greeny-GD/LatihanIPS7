@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI ASA 1 IPS Kelas VII - SMP Kristen Pelangi Kasih</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Smooth animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    /* Print styles */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50">
+
+  <!-- GLOBAL TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+          <i class="fa-solid fa-compass text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">SMP KRISTEN PELANGI KASIH</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Kurikulum Merdeka</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">MPI Latihan ASA 1 • IPS Kelas VII (Paket A)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- XP Badge -->
+        <div id="headerXpBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+          <i class="fa-solid fa-star text-amber-500"></i>
+          <span id="headerXpText">0 XP</span>
+        </div>
+
+        <!-- Audio Toggle -->
+        <button id="btnAudioToggle" onclick="toggleAudio()" title="Suara Interaktif" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center transition shadow-xs">
+          <i id="audioIcon" class="fa-solid fa-volume-high text-blue-600"></i>
+        </button>
+
+        <!-- Home / Lobby Button -->
+        <button id="btnBackLobby" onclick="confirmReturnLobby()" class="hidden px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-house"></i>
+          <span class="hidden sm:inline">Beranda</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CUSTOM MODAL NOTIFICATION / CONFIRMATION (NO ALERT/CONFIRM USED) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-up">
+      <div class="flex items-start gap-4">
+        <div id="modalIconWrap" class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 text-xl">
+          <i id="modalIcon" class="fa-solid fa-circle-info"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="modalTitle" class="font-display font-bold text-lg text-slate-900">Konfirmasi</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed">Pesan konfirmasi...</p>
+        </div>
+      </div>
+      <div id="modalActions" class="mt-6 flex items-center justify-end gap-2.5">
+        <!-- Buttons injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KISI-KISI & RANGKUMAN MATERI -->
+  <div id="kisiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6 no-print">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 animate-fade-up overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-table-list text-xl"></i>
+          <div>
+            <h3 class="font-display font-bold text-base sm:text-lg">Kisi-Kisi Resmi ASA Semester 1 - IPS Kelas VII</h3>
+            <p class="text-xs text-blue-100">35 Indikator Soal • Pilihan Ganda, PG Kompleks, Isian Singkat, dan Uraian</p>
+          </div>
+        </div>
+        <button onclick="closeKisiModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+        <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div class="flex flex-wrap gap-1.5" id="kisiFilterBtns">
+            <button onclick="filterKisi('ALL')" class="kisi-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua (35)</button>
+            <button onclick="filterKisi('PG')" class="kisi-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">PG (1-20)</button>
+            <button onclick="filterKisi('PGK')" class="kisi-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">PG Kompleks (21-25)</button>
+            <button onclick="filterKisi('ISIAN')" class="kisi-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Isian (26-30)</button>
+            <button onclick="filterKisi('URAIAN')" class="kisi-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Uraian (31-35)</button>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Total Skor Maksimal: 55 Poin</span>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 font-display">
+                <th class="p-3 w-12 text-center">No</th>
+                <th class="p-3 w-44">Materi / Sub-Materi</th>
+                <th class="p-3">Indikator Soal</th>
+                <th class="p-3 w-24 text-center">Level</th>
+                <th class="p-3 w-28 text-center">Bentuk</th>
+              </tr>
+            </thead>
+            <tbody id="kisiTableBody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LOBBY / DASHBOARD BERANDA SISWA                               -->
+  <!-- ===================================================================== -->
+  <main id="viewLobby" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 animate-fade-up">
+    <!-- Hero Banner -->
+    <div class="relative rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-700 text-white p-6 sm:p-10 shadow-xl shadow-indigo-900/10 overflow-hidden mb-8">
+      <!-- Decorative SVG shapes -->
+      <svg class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none" viewBox="0 0 400 400" fill="none">
+        <circle cx="320" cy="80" r="140" stroke="white" stroke-width="24" />
+        <circle cx="280" cy="310" r="90" fill="white" />
+        <path d="M50 350 L150 200 L240 280 L360 120" stroke="white" stroke-width="16" stroke-linecap="round" />
+      </svg>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-xs sm:text-sm font-semibold text-blue-50 border border-white/20">
+            <i class="fa-solid fa-gamepad text-amber-300"></i>
+            <span>Media Pembelajaran Interaktif (MPI) • Tahun Ajaran 2024/2025</span>
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[40px] leading-tight tracking-tight">
+            Petualangan Asesmen Sumatif Akhir (ASA) Semester 1
+          </h1>
+          <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Uji kesiapanmu menghadapi <strong>ASA 1 Ilmu Pengetahuan Sosial (IPS) Kelas VII</strong>! Dilengkapi stimulus kontekstual, peta & diagram interaktif, sistem evaluasi otomatis, serta pembahasan lengkap sesuai kisi-kisi resmi <strong>SMP Kristen Pelangi Kasih</strong>.
+          </p>
+
+          <!-- Stat Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3">
+              <div class="text-xs text-blue-200 font-medium">Jumlah Soal</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">35 <span class="text-xs font-normal">Butir</span></div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3">
+              <div class="text-xs text-blue-200 font-medium">Skor Maksimal</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">55 <span class="text-xs font-normal">Poin</span></div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3">
+              <div class="text-xs text-blue-200 font-medium">Alokasi Waktu</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">90 <span class="text-xs font-normal">Menit</span></div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3">
+              <div class="text-xs text-blue-200 font-medium">Badge & XP</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl mt-0.5 text-amber-300" id="lobbyBadgeCount">0/4 <span class="text-xs font-normal text-white">Lencana</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Identitas Siswa Card -->
+        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Profil Peserta Didik</h2>
+              <p class="text-xs text-slate-500">Isi identitas sebelum memulai tantangan</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label for="inputStudentName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap Siswa</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="fa-solid fa-id-card"></i>
+                </span>
+                <input type="text" id="inputStudentName" placeholder="Contoh: Rafael Pratama" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/20 text-sm font-medium outline-none transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="inputStudentClass" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Kelas</label>
+                <select id="inputStudentClass" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/20 text-sm font-semibold bg-white outline-none transition">
+                  <option value="VII-A">VII-A</option>
+                  <option value="VII-B">VII-B</option>
+                  <option value="VII-C">VII-C</option>
+                  <option value="VII-D">VII-D</option>
+                </select>
+              </div>
+              <div>
+                <label for="inputAbsentNo" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">No. Presensi</label>
+                <input type="number" id="inputAbsentNo" min="1" max="45" placeholder="01" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/20 text-sm font-medium outline-none transition" />
+              </div>
+            </div>
+
+            <button onclick="openKisiModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-book-open text-blue-600"></i>
+              <span>Lihat Kisi-Kisi & Rangkuman (35 Soal)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILIHAN MODE GAME / LATIHAN -->
+    <div class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Pilih Mode Petualangan Belajar</h2>
+          <p class="text-sm text-slate-600">Pilih simulasi ujian penuh atau berlatih bertahap sesuai bentuk soal pada kisi-kisi.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Auto-Grading Cerdas
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-500 ml-2"></span> 100% Sesuai Kisi-Kisi
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Mode Utama: Simulasi Ujian Lengkap -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border-2 border-blue-500/30 shadow-lg hover:shadow-xl hover:border-blue-500 transition flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold shadow-xs">
+            REKOMENDASI UTAMA
+          </div>
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md shadow-blue-500/25 mb-5 group-hover:scale-105 transition">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900">Simulasi Ujian Lengkap ASA 1</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Rasakan pengalaman ujian sesungguhnya dengan <strong>35 soal lengkap</strong> (PG, PG Kompleks, Isian Singkat, dan Uraian), timer hitung mundur <strong>90 Menit</strong>, dan kalkulasi nilai akhir skala 100.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold">35 Soal Lengkap</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold">Skor Maks: 55</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold">90 Menit</span>
+            </div>
+          </div>
+
+          <button onclick="startQuizMode('FULL')" class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-play"></i>
+            <span>Mulai Simulasi Lengkap (35 Soal)</span>
+          </button>
+        </div>
+
+        <!-- Mode Per Sesi (4 Kartu Sesi) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Sesi 1 -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-emerald-400 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">SESI 1 • PG</span>
+                <span class="text-xs font-bold text-slate-500">Skor: 20 Poin</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Pilihan Ganda (No. 1 – 20)</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                20 soal objektif (1 poin/soal) mencakup Geografi, Fauna, Cuaca, Kebutuhan, Ekonomi, Keluarga, dan Sejarah.
+              </p>
+            </div>
+            <button onclick="startQuizMode('PG')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-list-check"></i>
+              <span>Latihan Sesi 1 (20 Soal)</span>
+            </button>
+          </div>
+
+          <!-- Sesi 2 -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-purple-400 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold">SESI 2 • PGK</span>
+                <span class="text-xs font-bold text-slate-500">Skor: 10 Poin</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">PG Kompleks (No. 21 – 25)</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                5 soal analisis HOTS (2 poin/soal). Pilih 3 pernyataan yang paling tepat pada setiap kasus.
+              </p>
+            </div>
+            <button onclick="startQuizMode('PGK')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-square-check"></i>
+              <span>Latihan Sesi 2 (5 Soal)</span>
+            </button>
+          </div>
+
+          <!-- Sesi 3 -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">SESI 3 • ISIAN</span>
+                <span class="text-xs font-bold text-slate-500">Skor: 5 Poin</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Isian Singkat (No. 26 – 30)</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                5 soal melengkapi konsep kunci IPS (1 poin/soal) dengan koreksi otomatis variasi kata kunci.
+              </p>
+            </div>
+            <button onclick="startQuizMode('ISIAN')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-keyboard"></i>
+              <span>Latihan Sesi 3 (5 Soal)</span>
+            </button>
+          </div>
+
+          <!-- Sesi 4 -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-rose-400 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">SESI 4 • URAIAN</span>
+                <span class="text-xs font-bold text-slate-500">Skor: 25 Poin</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Uraian / Essay (No. 31 – 35)</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                5 soal pemecahan masalah mendalam (5 poin/soal) lengkap dengan evaluasi kata kunci & rubrik ideal.
+              </p>
+            </div>
+            <button onclick="startQuizMode('URAIAN')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-pen-nib"></i>
+              <span>Latihan Sesi 4 (5 Soal)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAMIFICATION ACHIEVEMENT BADGES -->
+    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-medal text-amber-500 text-xl"></i>
+          <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Lencana Pencapaian Petualang IPS</h3>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Selesaikan sesi untuk membuka lencana</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="badgeContainer">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: ANTARMUKA PENGERJAAN SOAL INTERAKTIF                          -->
+  <!-- ===================================================================== -->
+  <section id="viewQuiz" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 animate-fade-up">
+    <!-- Quiz Sub-Header Bar -->
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+          <i class="fa-solid fa-user-graduate"></i>
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm sm:text-base text-slate-900" id="quizStudentDisplay">Siswa • VII-A</div>
+          <div class="text-xs font-semibold text-blue-600" id="quizModeDisplay">Simulasi Ujian Lengkap (35 Soal)</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="flex-1 min-w-[180px] max-w-md">
+        <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+          <span>Progres Pengerjaan</span>
+          <span id="quizProgressText">0 / 35 Dijawab</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Timer & Submit -->
+      <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono font-bold text-sm sm:text-base shadow-xs">
+          <i class="fa-regular fa-clock text-amber-400"></i>
+          <span id="timerDisplay">90:00</span>
+          <button id="btnPauseTimer" onclick="toggleTimerPause()" title="Jeda/Lanjut Waktu (Mode Latihan)" class="hidden ml-1 text-xs px-1.5 py-0.5 rounded bg-white/15 hover:bg-white/25 text-amber-300">
+            <i id="pauseIcon" class="fa-solid fa-pause"></i>
+          </button>
+        </div>
+
+        <button onclick="confirmFinishQuiz()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 flex items-center gap-1.5 transition cursor-pointer">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Selesai & Kumpulkan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left/Main Question Card (8 cols) -->
+      <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <!-- Question Metadata Header -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="qNumberBadge" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-display font-extrabold text-sm shadow-xs">
+              Soal No. 1
+            </span>
+            <span id="qTypeBadge" class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">
+              Pilihan Ganda
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span id="qMateriBadge" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">
+              <i class="fa-solid fa-bookmark text-blue-500 mr-1"></i> Konsep Lokasi Geografi
+            </span>
+            <span id="qLevelBadge" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">
+              L1 (C2)
+            </span>
+            <span id="qScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">
+              Bobot: 1 Poin
+            </span>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- STIMULUS BOX -->
+          <div class="rounded-2xl bg-gradient-to-br from-blue-50/90 to-indigo-50/70 border border-blue-200/80 p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i>
+              <span>Stimulus Kontekstual</span>
+            </div>
+            <div id="qStimulusContent" class="text-sm sm:text-[15px] text-slate-800 leading-relaxed space-y-3">
+              <!-- Stimulus text / SVG / Table injected here -->
+            </div>
+          </div>
+
+          <!-- PERTANYAAN -->
+          <div>
+            <p id="qQuestionText" class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug">
+              Pertanyaan soal akan muncul di sini...
+            </p>
+            <p id="qInstructionHint" class="hidden mt-1.5 text-xs font-bold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1.5 rounded-lg inline-block">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i> Pilih lebih dari satu jawaban yang benar (3 jawaban tepat)!
+            </p>
+          </div>
+
+          <!-- AREA JAWABAN DINAMIS (PG / PGK / ISIAN / URAIAN) -->
+          <div id="qAnswerArea" class="space-y-3">
+            <!-- Options / Inputs injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+          <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button id="btnFlagDoubt" onclick="toggleDoubtFlag()" class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-flag"></i>
+            <span id="flagBtnText">Tandai Ragu-Ragu</span>
+          </button>
+
+          <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition cursor-pointer">
+            <span>Selanjutnya</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Grid Navigation (4 cols) -->
+      <aside class="lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-5 lg:sticky lg:top-20">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="font-display font-bold text-base text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-grip text-blue-600"></i>
+            <span>Navigasi Nomor Soal</span>
+          </h3>
+          <span class="text-xs font-bold text-slate-500" id="navTotalCount">35 Soal</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-2 gap-2 text-xs font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span> Sedang Dibuka
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Ragu-Ragu
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Belum Dijawab
+          </div>
+        </div>
+
+        <!-- Grouped Number Grids -->
+        <div id="navGridContainer" class="space-y-4 max-h-[52vh] overflow-y-auto pr-1">
+          <!-- Injected by JS -->
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: HALAMAN HASIL & PEMBAHASAN (RAPOR MPI)                        -->
+  <!-- ===================================================================== -->
+  <section id="viewResult" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 animate-fade-up">
+    <!-- Rapor Header Card -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg print-card mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2">
+            <i class="fa-solid fa-award"></i> RAPOR HASIL EVALUASI MPI • ASA SEMESTER 1
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900" id="resStudentName">Nama Siswa</h2>
+          <p class="text-sm text-slate-500 mt-1" id="resMetaInfo">Kelas VII-A • SMP Kristen Pelangi Kasih • Paket A</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 no-print">
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-print text-blue-600"></i>
+            <span>Cetak / Simpan PDF Hasil</span>
+          </button>
+          <button onclick="returnToLobby()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Ulangi Latihan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+        <!-- Main Final Grade Circle/Box -->
+        <div class="lg:col-span-4 bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-6 text-center shadow-md">
+          <div class="text-xs uppercase tracking-wider font-bold text-blue-200">Nilai Akhir (Skala 100)</div>
+          <div class="font-display font-extrabold text-5xl sm:text-6xl my-2" id="resFinalGrade">0</div>
+          <div id="resPredicateBadge" class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-white text-xs sm:text-sm font-bold">
+            Predikat: Sangat Baik
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15 flex justify-around text-xs">
+            <div>
+              <span class="text-blue-200 block">Skor Mentah</span>
+              <strong class="text-base" id="resRawScore">0 / 55</strong>
+            </div>
+            <div>
+              <span class="text-blue-200 block">XP Diperoleh</span>
+              <strong class="text-base text-amber-300" id="resEarnedXp">+0 XP</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Per Bagian -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-emerald-800">Bagian I: Pilihan Ganda</span>
+              <i class="fa-solid fa-list-check text-emerald-600"></i>
+            </div>
+            <div class="font-display font-extrabold text-2xl text-slate-900 mt-1" id="resScorePG">0 / 20</div>
+            <p class="text-xs text-slate-600 mt-1">Nomor 1 – 20 (Bobot 1 poin per soal)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-purple-800">Bagian II: PG Kompleks</span>
+              <i class="fa-solid fa-square-check text-purple-600"></i>
+            </div>
+            <div class="font-display font-extrabold text-2xl text-slate-900 mt-1" id="resScorePGK">0 / 10</div>
+            <p class="text-xs text-slate-600 mt-1">Nomor 21 – 25 (Bobot 2 poin per soal)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-amber-800">Bagian III: Isian Singkat</span>
+              <i class="fa-solid fa-keyboard text-amber-600"></i>
+            </div>
+            <div class="font-display font-extrabold text-2xl text-slate-900 mt-1" id="resScoreISIAN">0 / 5</div>
+            <p class="text-xs text-slate-600 mt-1">Nomor 26 – 30 (Bobot 1 poin per soal)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-rose-800">Bagian IV: Uraian / Essay</span>
+              <i class="fa-solid fa-pen-nib text-rose-600"></i>
+            </div>
+            <div class="font-display font-extrabold text-2xl text-slate-900 mt-1" id="resScoreURAIAN">0 / 25</div>
+            <p class="text-xs text-slate-600 mt-1">Nomor 31 – 35 (Bobot 5 poin per soal)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Pembahasan & Kunci Jawaban -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs no-print">
+        <div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Pembahasan & Kunci Jawaban Resmi</h3>
+          <p class="text-xs text-slate-500">Bandingkan jawabanmu dengan kunci jawaban dan rubrik kisi-kisi</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterReview('ALL')" id="revFilterALL" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white cursor-pointer">
+            Semua Soal
+          </button>
+          <button onclick="filterReview('CORRECT')" id="revFilterCORRECT" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Jawaban Tepat
+          </button>
+          <button onclick="filterReview('REVIEW')" id="revFilterREVIEW" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Salah / Perlu Review
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Items Container -->
+      <div id="reviewListContainer" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto py-5 border-t border-slate-200/80 bg-white/60 text-center text-xs text-slate-500 no-print">
+    <p class="font-semibold text-slate-700">SMP Kristen Pelangi Kasih • Media Pembelajaran Interaktif (MPI) IPS Kelas VII</p>
+    <p class="mt-0.5">Disusun 100% Sesuai Kisi-Kisi Asesmen Sumatif Akhir (ASA) Semester 1 • Kurikulum Merdeka</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE & COMPLETE 35-QUESTION BANK                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL AUDIO URLS)
+    // =========================================================================
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!audioEnabled) return;
+      try {
+        initAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === 'select') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.1);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'finish') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.12, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.28);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.28);
+          });
+        }
+      } catch (e) {
+        // Ignore audio block errors
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('audioIcon');
+      if (audioEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-blue-600';
+        playSound('click');
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+      }
+    }
+
+    // =========================================================================
+    // 2. COMPLETE BANK OF 35 QUESTIONS (100% ALIGNED WITH KISI-KISI)
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      // --- BAGIAN I: PILIHAN GANDA (No. 1 - 20 | Skor per soal: 1) ---
+      {
+        no: 1,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Konsep Lokasi Geografi',
+        indikator: 'Menentukan contoh lokasi absolut berdasarkan koordinat garis bujur dan lintang.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <p>Dalam ilmu geografi, konsep lokasi dibedakan menjadi dua jenis, yaitu <strong>lokasi absolut</strong> dan <strong>lokasi relatif</strong>. Lokasi absolut menunjukkan posisi suatu wilayah berdasarkan sistem koordinat astronomis (garis lintang dan garis bujur) yang bersifat tetap dan tidak berubah. Sementara itu, lokasi relatif bergantung pada kondisi lingkungan atau wilayah di sekitarnya.</p>
+          <div class="bg-white rounded-xl p-3 border border-blue-100 flex items-center justify-center">
+            <svg viewBox="0 0 320 110" class="w-full max-w-xs h-auto">
+              <rect x="10" y="10" width="300" height="90" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+              <line x1="10" y1="55" x2="310" y2="55" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="160" y1="10" x2="160" y2="100" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="195" cy="40" r="6" fill="#2563eb"/>
+              <text x="206" y="44" font-size="11" font-weight="bold" fill="#1e3a8a">Titik Koordinat (Lintang &amp; Bujur)</text>
+              <text x="18" y="50" font-size="9" fill="#dc2626">Garis Lintang (0° Khatulistiwa)</text>
+              <text x="165" y="92" font-size="9" fill="#1d4ed8">Garis Bujur (BT / BB)</text>
+            </svg>
+          </div>
+        `,
+        question: 'Berdasarkan konsep lokasi dalam geografi, manakah contoh lokasi absolut yang tepat di bawah ini?',
+        options: [
+          { key: 'A', text: 'Wilayah Provinsi Sumatra Utara terletak pada 98°BT – 100°BT' },
+          { key: 'B', text: 'Indonesia terletak di antara dua benua yaitu Benua Asia dan Benua Australia' },
+          { key: 'C', text: 'Pulau Jawa berada di sebelah selatan Pulau Kalimantan' },
+          { key: 'D', text: 'Kota Surabaya berbatasan langsung dengan Selat Madura di sebelah timur' }
+        ],
+        correctKey: 'A',
+        explanation: 'Lokasi absolut ditentukan oleh sistem koordinat garis lintang dan garis bujur yang bersifat tetap, seperti letak Provinsi Sumatra Utara pada koordinat 98°BT – 100°BT. Opsi B, C, dan D merupakan contoh lokasi relatif.'
+      },
+      {
+        no: 2,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Kondisi Geografis Indonesia',
+        indikator: 'Menganalisis sarana penghubung yang dibutuhkan antarpenduduk pulau di Indonesia.',
+        level: 'L2 (C3)',
+        score: 1,
+        stimulus: `
+          <p>Indonesia merupakan negara kepulauan (<em>archipelagic state</em>) terbesar di dunia yang memiliki lebih dari <strong>17.000 pulau</strong>. Pulau-pulau besar maupun kecil tersebut dipisahkan oleh selat dan lautan yang luas dari Sabang sampai Merauke.</p>
+        `,
+        question: 'Untuk memperlancar mobilitas penduduk serta arus distribusi barang antarpulau di Indonesia, sarana penghubung utama yang paling dibutuhkan adalah ....',
+        options: [
+          { key: 'A', text: 'Jalur kereta api cepat lintas pegunungan' },
+          { key: 'B', text: 'Pembangunan jalan tol di seluruh kawasan hutan' },
+          { key: 'C', text: 'Sarana transportasi laut yang memadai dan terintegrasi' },
+          { key: 'D', text: 'Transportasi sungai tradisional di daerah pedalaman' }
+        ],
+        correctKey: 'C',
+        explanation: 'Sebagai negara kepulauan yang dipisahkan oleh perairan luas, Indonesia sangat membutuhkan sarana transportasi laut (kapal penumpang, kapal kargo, pelabuhan) yang memadai untuk menghubungkan mobilitas penduduk dan logistik antarpulau.'
+      },
+      {
+        no: 3,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Pemanfaatan Bentang Alam',
+        indikator: 'Menentukan pemanfaatan bentang alam pegunungan dengan sistem terasering.',
+        level: 'L2 (C3)',
+        score: 1,
+        stimulus: `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-7">
+              <p>Wilayah pegunungan dan dataran tinggi di Indonesia memiliki topografi berlereng miring, udara yang sejuk, serta pemandangan alam yang indah. Untuk mencegah erosi tanah pada lahan miring, masyarakat setempat membangun sistem <strong>terasering (sengkedan)</strong>.</p>
+            </div>
+            <div class="sm:col-span-5 bg-white rounded-xl p-2.5 border border-blue-100">
+              <svg viewBox="0 0 220 100" class="w-full h-auto">
+                <path d="M10 90 L60 90 L60 70 L105 70 L105 50 L150 50 L150 30 L210 30 L210 90 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                <circle cx="180" cy="18" r="10" fill="#fde047"/>
+                <text x="18" y="83" font-size="9" font-weight="bold" fill="#14532d">Sistem Terasering / Sengkedan</text>
+              </svg>
+            </div>
+          </div>
+        `,
+        question: 'Pemanfaatan bentang alam pegunungan yang menerapkan sistem terasering sangat tepat dikembangkan untuk kegiatan ....',
+        options: [
+          { key: 'A', text: 'Kawasan industri berat, pelabuhan, dan pertambangan' },
+          { key: 'B', text: 'Tempat tinggal, objek wisata alam, dan lahan pertanian' },
+          { key: 'C', text: 'Tambak udang, perikanan tangkap, dan pembuatan garam' },
+          { key: 'D', text: 'Pusat perdagangan internasional dan pergudangan logistik' }
+        ],
+        correctKey: 'B',
+        explanation: 'Bentang alam pegunungan dengan sistem terasering sangat cocok dimanfaatkan sebagai permukiman (tempat tinggal), objek wisata alam (agrowisata), serta lahan pertanian hortikultura dan perkebunan.'
+      },
+      {
+        no: 4,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Keanekaragaman Fauna',
+        indikator: 'Mengidentifikasi kelompok fauna Indonesia tipe peralihan (Wallacea).',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <p class="mb-2">Perhatikan tabel pengelompokan fauna khas di berbagai wilayah kepulauan Indonesia berikut ini:</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm bg-white border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-blue-600 text-white">
+                <tr>
+                  <th class="p-2 text-left">Kelompok</th>
+                  <th class="p-2 text-left">Jenis Fauna Khas Indonesia</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="p-2 font-bold">Kelompok 1</td><td class="p-2">Gajah, Harimau Sumatra, Orangutan</td></tr>
+                <tr><td class="p-2 font-bold">Kelompok 2</td><td class="p-2">Anoa, Komodo, Babirusa</td></tr>
+                <tr><td class="p-2 font-bold">Kelompok 3</td><td class="p-2">Cenderawasih, Kanguru pohon, Kasuari</td></tr>
+                <tr><td class="p-2 font-bold">Kelompok 4</td><td class="p-2">Badak bercula satu, Banteng, Jalak Bali</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        question: 'Berdasarkan tabel di atas, kelompok fauna Indonesia tipe peralihan (wilayah Wallacea) ditunjukkan oleh ....',
+        options: [
+          { key: 'A', text: 'Kelompok 1: Gajah, Harimau Sumatra, Orangutan' },
+          { key: 'B', text: 'Kelompok 2: Anoa, Komodo, Babirusa' },
+          { key: 'C', text: 'Kelompok 3: Cenderawasih, Kanguru pohon, Kasuari' },
+          { key: 'D', text: 'Kelompok 4: Badak bercula satu, Banteng, Jalak Bali' }
+        ],
+        correctKey: 'B',
+        explanation: 'Fauna tipe peralihan (Wallacea) tersebar di wilayah Sulawesi dan Nusa Tenggara, contohnya Anoa, Komodo, Babirusa, dan Burung Maleo. Kelompok 1 & 4 adalah tipe Asiatis, sedangkan Kelompok 3 adalah tipe Australis.'
+      },
+      {
+        no: 5,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Kondisi Geografis & Mata Pencaharian',
+        indikator: 'Menunjukkan contoh pengaruh kondisi geografis wilayah terhadap mata pencaharian.',
+        level: 'L2 (C3)',
+        score: 1,
+        stimulus: `
+          <p>Keragaman bentuk muka bumi (topografi) di Indonesia mulai dari wilayah pesisir pantai, dataran rendah, hingga dataran tinggi dan pegunungan turut memengaruhi corak aktivitas ekonomi serta jenis pekerjaan penduduk yang tinggal di sekitarnya.</p>
+        `,
+        question: 'Contoh pengaruh kondisi geografis wilayah terhadap mata pencaharian penduduk yang paling tepat adalah ....',
+        options: [
+          { key: 'A', text: 'Masyarakat pesisir pantai bermata pencaharian sebagai penambang batu bara' },
+          { key: 'B', text: 'Masyarakat dataran rendah mayoritas bekerja sebagai pemandu wisata salju' },
+          { key: 'C', text: 'Masyarakat daerah pegunungan bermata pencaharian sebagai petani sayuran dan perkebunan' },
+          { key: 'D', text: 'Masyarakat perkotaan padat penduduk bekerja sebagai nelayan ikan laut dalam' }
+        ],
+        correctKey: 'C',
+        explanation: 'Daerah pegunungan memiliki iklim sejuk dan tanah subur sehingga penduduknya banyak beradaptasi sebagai petani sayuran (hortikultura) dan pekerja perkebunan (teh, kopi, cengkih).'
+      },
+      {
+        no: 6,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Bencana Vulkanisme',
+        indikator: 'Menyebutkan bentuk kerusakan lingkungan akibat aktivitas erupsi vulkanik.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border-l-4 border-rose-500">
+            <p class="text-xs font-bold text-rose-600 uppercase mb-1">Kutipan Berita Kebencanaan</p>
+            <p class="italic text-slate-700">"Pusat Vulkanologi dan Mitigasi Bencana Geologi (PVMBG) meningkatkan status aktivitas salah satu gunung berapi aktif di Pulau Jawa menjadi Siaga setelah terdeteksi peningkatan aktivitas magma dan semburan material dari kawah."</p>
+          </div>
+        `,
+        question: 'Bentuk kerusakan dan gangguan lingkungan yang terjadi secara langsung akibat aktivitas erupsi vulkanik adalah ....',
+        options: [
+          { key: 'A', text: 'Terjadinya gempa vulkanik dan hujan abu yang merusak tanaman serta permukiman' },
+          { key: 'B', text: 'Abrasi pantai yang mengikis daratan pesisir secara terus-menerus' },
+          { key: 'C', text: 'Pencemaran air sungai akibat pembuangan limbah pabrik tekstil' },
+          { key: 'D', text: 'Kebakaran hutan akibat pembukaan lahan perkebunan secara ilegal' }
+        ],
+        correctKey: 'A',
+        explanation: 'Erupsi gunung berapi secara langsung memicu getaran gempa vulkanik akibat pergerakan magma serta semburan hujan abu vulkanik yang dapat merusak lahan pertanian dan atap permukiman warga.'
+      },
+      {
+        no: 7,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Penyebab Tsunami',
+        indikator: 'Mengidentifikasi faktor penyebab bencana tsunami kecuali faktor lingkungan buatan.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <p>Wilayah pesisir Indonesia yang berhadapan langsung dengan zona pertemuan lempeng samudra memiliki potensi rawan gelombang <strong>tsunami</strong>. Masyarakat pesisir perlu memahami faktor-faktor alam pemicu gelombang pasang raksasa tersebut sebagai bagian dari mitigasi bencana.</p>
+        `,
+        question: 'Berikut ini merupakan faktor-faktor alam yang dapat memicu terjadinya bencana tsunami, KECUALI ....',
+        options: [
+          { key: 'A', text: 'Gempa bumi tektonik berpusat di dasar laut dengan kekuatan besar' },
+          { key: 'B', text: 'Letusan gunung berapi bawah laut yang dahsyat' },
+          { key: 'C', text: 'Tanah longsor besar di dasar samudra' },
+          { key: 'D', text: 'Banyaknya pembuangan limbah industri ke perairan laut' }
+        ],
+        correctKey: 'D',
+        explanation: 'Tsunami dipicu oleh gangguan vertikal kolom air laut akibat gempa tektonik dasar laut, erupsi gunung api bawah laut, atau longsoran dasar laut. Pembuangan limbah industri menyebabkan pencemaran air, bukan tsunami.'
+      },
+      {
+        no: 8,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Pemanfaatan Cuaca & Iklim',
+        indikator: 'Menentukan bidang kehidupan yang memanfaatkan informasi cuaca dan iklim secara langsung.',
+        level: 'L2 (C3)',
+        score: 1,
+        stimulus: `
+          <p>Setiap hari, <strong>Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)</strong> merilis prakiraan cuaca harian, potensi curah hujan, kecepatan angin, tinggi gelombang laut, serta proyeksi perubahan musim untuk berbagai sektor kehidupan masyarakat.</p>
+        `,
+        question: 'Bidang-bidang kehidupan berikut yang memanfaatkan informasi cuaca dan iklim secara langsung dalam operasionalnya adalah ....',
+        options: [
+          { key: 'A', text: 'Pertanian, Penerbangan, dan Pariwisata' },
+          { key: 'B', text: 'Perbankan, Percetakan buku, dan Asuransi jiwa' },
+          { key: 'C', text: 'Industri perakitan komputer, Perhotelan, dan Hukum' },
+          { key: 'D', text: 'Jasa penjahit pakaian, Perpustakaan, dan Akuntansi' }
+        ],
+        correctKey: 'A',
+        explanation: 'Sektor pertanian (menentukan masa tanam/panen), penerbangan (keselamatan rute terbang dan jarak pandang), serta pariwisata (aktivitas wisata alam/bahari) bergantung langsung pada informasi cuaca dan iklim.'
+      },
+      {
+        no: 9,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Dinamika Cuaca & Suhu',
+        indikator: 'Menjelaskan penyebab intensitas panas matahari mencapai puncaknya pada siang hari.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <p class="mb-2">Perhatikan tabel hasil pencatatan suhu udara harian di suatu kota berikut ini:</p>
+          <div class="grid grid-cols-3 gap-2 text-center bg-white p-3 rounded-xl border border-blue-100">
+            <div class="p-2 rounded-lg bg-sky-50">
+              <div class="text-xs text-slate-500">Pukul 07.00 WIB</div>
+              <div class="font-display font-extrabold text-lg text-sky-700">24°C</div>
+            </div>
+            <div class="p-2 rounded-lg bg-amber-50 border border-amber-200">
+              <div class="text-xs text-amber-700 font-semibold">Pukul 12.30 WIB</div>
+              <div class="font-display font-extrabold text-lg text-amber-600">34°C</div>
+            </div>
+            <div class="p-2 rounded-lg bg-indigo-50">
+              <div class="text-xs text-slate-500">Pukul 17.00 WIB</div>
+              <div class="font-display font-extrabold text-lg text-indigo-700">28°C</div>
+            </div>
+          </div>
+        `,
+        question: 'Penyebab intensitas panas matahari mencapai puncaknya pada siang hari dibandingkan pagi atau sore hari adalah ....',
+        options: [
+          { key: 'A', text: 'Jarak bumi dengan matahari menjadi sangat dekat pada pukul 12.00' },
+          { key: 'B', text: 'Lapisan ozon di atmosfer menghilang sementara saat siang hari' },
+          { key: 'C', text: 'Posisi matahari berada tegak lurus di atas permukaan bumi sehingga penyinaran terpusat' },
+          { key: 'D', text: 'Angin laut berhenti bertiup ke arah daratan pada siang hari' }
+        ],
+        correctKey: 'C',
+        explanation: 'Pada siang hari, sudut datang sinar matahari tegak lurus (90°) terhadap permukaan bumi sehingga energi panas terpusat pada area yang lebih sempit dan tidak banyak terserap atmosfer.'
+      },
+      {
+        no: 10,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Jenis Kebutuhan Manusia',
+        indikator: 'Mengelompokkan barang pemuas kebutuhan yang tergolong kebutuhan sekunder.',
+        level: 'L2 (C3)',
+        score: 1,
+        stimulus: `
+          <p class="mb-2">Perhatikan tabel pengelompokan berbagai barang pemuas kebutuhan manusia berikut ini:</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm bg-white border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-blue-600 text-white">
+                <tr>
+                  <th class="p-2 text-left">Kelompok</th>
+                  <th class="p-2 text-left">Daftar Barang Pemuas Kebutuhan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="p-2 font-bold">Kelompok 1</td><td class="p-2">Nasi, air minum, pakaian seragam, rumah tinggal</td></tr>
+                <tr><td class="p-2 font-bold">Kelompok 2</td><td class="p-2">Radio, televisi, kursi tamu</td></tr>
+                <tr><td class="p-2 font-bold">Kelompok 3</td><td class="p-2">Mobil sport mewah, perhiasan berlian, kapal pesiar</td></tr>
+                <tr><td class="p-2 font-bold">Kelompok 4</td><td class="p-2">Obat-obatan darurat, kacamata minus, alat bantu dengar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        question: 'Berdasarkan tabel di atas, barang pemuas kebutuhan yang tergolong ke dalam kebutuhan sekunder ditunjukkan oleh ....',
+        options: [
+          { key: 'A', text: 'Kelompok 1: Nasi, air minum, pakaian seragam, rumah tinggal' },
+          { key: 'B', text: 'Kelompok 2: Radio, televisi, kursi tamu' },
+          { key: 'C', text: 'Kelompok 3: Mobil sport mewah, perhiasan berlian, kapal pesiar' },
+          { key: 'D', text: 'Kelompok 4: Obat-obatan darurat, kacamata minus, alat bantu dengar' }
+        ],
+        correctKey: 'B',
+        explanation: 'Kebutuhan sekunder adalah kebutuhan pelengkap yang dipenuhi setelah kebutuhan primer terpenuhi guna meningkatkan kenyamanan hidup, seperti radio, televisi, dan kursi tamu (Kelompok 2).'
+      },
+      {
+        no: 11,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Pemenuhan Kebutuhan Rohani',
+        indikator: 'Mengidentifikasi contoh kegiatan pemenuhan kebutuhan jiwa/rohani.',
+        level: 'L2 (C3)',
+        score: 1,
+        stimulus: `
+          <p class="mb-2">Perhatikan daftar aktivitas manusia dalam kehidupan sehari-hari berikut ini:</p>
+          <ol class="list-decimal list-inside space-y-1 bg-white p-3.5 rounded-xl border border-blue-100 font-medium text-slate-800">
+            <li>Membeli beras dan lauk-pauk untuk makan malam</li>
+            <li>Beribadah ke gereja atau tempat ibadah dengan khusyuk</li>
+            <li>Mendengarkan musik favorit untuk menenangkan pikiran</li>
+            <li>Membeli jaket tebal saat musim hujan</li>
+            <li>Mengikuti kegiatan retret dan siraman rohani</li>
+          </ol>
+        `,
+        question: 'Contoh kegiatan yang termasuk upaya pemenuhan kebutuhan jiwa/rohani ditunjukkan oleh nomor ....',
+        options: [
+          { key: 'A', text: 'Poin 1, 2, dan 3' },
+          { key: 'B', text: 'Poin 1, 3, dan 4' },
+          { key: 'C', text: 'Poin 2, 4, dan 5' },
+          { key: 'D', text: 'Poin 2, 3, dan 5' }
+        ],
+        correctKey: 'D',
+        explanation: 'Kebutuhan rohani berkaitan dengan ketenteraman jiwa, batin, dan mental manusia, yaitu beribadah (2), mendengarkan musik penenang pikiran (3), dan mengikuti retret/siraman rohani (5). Poin 1 dan 4 adalah kebutuhan jasmani.'
+      },
+      {
+        no: 12,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Motif Ekonomi',
+        indikator: 'Menentukan motif ekonomi di balik tindakan bantuan sosial dan kemanusiaan.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border-l-4 border-blue-600">
+            <p class="text-xs font-bold text-blue-600 uppercase mb-1">Berita Kegiatan Sekolah</p>
+            <p class="text-slate-700">"Pengurus OSIS SMP Kristen Pelangi Kasih mengadakan aksi bakti sosial dengan menggalang dana, pakaian layak pakai, serta paket sembako untuk disalurkan kepada warga yang terdampak bencana banjir."</p>
+          </div>
+        `,
+        question: 'Tindakan ekonomi yang dilakukan oleh para siswa OSIS tersebut didorong oleh ....',
+        options: [
+          { key: 'A', text: 'Motif mencari keuntungan finansial sebesar-besarnya' },
+          { key: 'B', text: 'Motif memperoleh kekuasaan dan jabatan di sekolah' },
+          { key: 'C', text: 'Motif mendapatkan penghargaan dari pemerintah daerah' },
+          { key: 'D', text: 'Motif sosial dan kemanusiaan untuk membantu sesama' }
+        ],
+        correctKey: 'D',
+        explanation: 'Motif sosial (kemanusiaan) adalah dorongan untuk melakukan tindakan ekonomi demi menolong sesama manusia yang membutuhkan tanpa mengharapkan imbalan materi.'
+      },
+      {
+        no: 13,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Kegiatan Ekonomi Pesisir',
+        indikator: 'Menentukan contoh pemanfaatan sumber daya alam kawasan pantai secara tepat.',
+        level: 'L2 (C3)',
+        score: 1,
+        stimulus: `
+          <p>Kawasan pesisir pantai di Indonesia menyimpan potensi sumber daya alam dan daya tarik pariwisata yang besar. Banyak wisatawan domestik maupun mancanegara berkunjung untuk menikmati keindahan pantai sekaligus mencari cendera mata khas daerah setempat.</p>
+        `,
+        question: 'Contoh pemanfaatan sumber daya alam kawasan pantai secara tepat dan ramah lingkungan untuk meningkatkan ekonomi warga adalah ....',
+        options: [
+          { key: 'A', text: 'Menambang pasir pantai secara besar-besaran untuk dijual ke luar pulau' },
+          { key: 'B', text: 'Menangkap ikan menggunakan pukat harimau dan bahan peledak' },
+          { key: 'C', text: 'Menebang hutan mangrove untuk dijadikan area parkir kendaraan' },
+          { key: 'D', text: 'Membuat kerajinan tangan dari cangkang kerang untuk cendera mata wisatawan' }
+        ],
+        correctKey: 'D',
+        explanation: 'Mengolah limbah cangkang kerang menjadi kerajinan tangan (suvenir) bernilai jual tinggi merupakan contoh pemanfaatan ekonomi kreatif pesisir yang berkelanjutan dan ramah lingkungan.'
+      },
+      {
+        no: 14,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Kegiatan Distribusi Barang',
+        indikator: 'Menunjukkan contoh nyata dari aktivitas penyaluran/distribusi barang.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <div class="bg-white p-3 rounded-xl border border-blue-100 flex items-center justify-around text-xs font-bold text-slate-700">
+            <div class="text-center"><i class="fa-solid fa-industry text-blue-600 text-lg block mb-1"></i>Produksi</div>
+            <i class="fa-solid fa-arrow-right text-slate-400"></i>
+            <div class="text-center px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"><i class="fa-solid fa-truck-fast text-amber-600 text-lg block mb-1"></i>Distribusi</div>
+            <i class="fa-solid fa-arrow-right text-slate-400"></i>
+            <div class="text-center"><i class="fa-solid fa-house-user text-emerald-600 text-lg block mb-1"></i>Konsumsi</div>
+          </div>
+        `,
+        question: 'Manakah di bawah ini yang merupakan contoh nyata dari aktivitas penyaluran/distribusi barang?',
+        options: [
+          { key: 'A', text: 'Petani memanen padi di sawah saat musim panen tiba' },
+          { key: 'B', text: 'Kurir jasa ekspedisi mengantarkan paket belanja online shop ke rumah pembeli' },
+          { key: 'C', text: 'Siswa membeli alat tulis di koperasi sekolah untuk mencatat pelajaran' },
+          { key: 'D', text: 'Pengrajin kayu mengukir meja dan kursi di bengkel mebel' }
+        ],
+        correctKey: 'B',
+        explanation: 'Distribusi adalah kegiatan menyalurkan barang dari produsen ke konsumen. Kurir ekspedisi yang mengantarkan paket ke rumah pembeli merupakan pelaku distribusi.'
+      },
+      {
+        no: 15,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Masalah Ekonomi Modern',
+        indikator: 'Menganalisis masalah pokok ekonomi modern (What, How, For Whom) berdasarkan kasus.',
+        level: 'L3 (C4)',
+        score: 1,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-indigo-100">
+            <p class="font-semibold text-slate-800">Studi Kasus Wirausaha Siswa:</p>
+            <p class="text-slate-700 mt-1">"Rina berencana membuka usaha kuliner sehat di kantin sekolah. Sebelum memulai, ia melakukan survei kepada teman-temannya untuk mengetahui jenis makanan dan minuman sehat apa yang paling disukai dan dibutuhkan siswa saat jam istirahat."</p>
+          </div>
+        `,
+        question: 'Berdasarkan kasus tersebut, masalah pokok ekonomi modern yang sedang dipecahkan oleh Rina adalah ....',
+        options: [
+          { key: 'A', text: 'Bagaimana cara memproduksi barang secara efisien (How)' },
+          { key: 'B', text: 'Untuk siapa barang tersebut diproduksi (For Whom)' },
+          { key: 'C', text: 'Barang apa yang akan diproduksi dan berapa jumlahnya (What)' },
+          { key: 'D', text: 'Di mana lokasi pabrik besar harus dibangun (Where)' }
+        ],
+        correctKey: 'C',
+        explanation: 'Langkah Rina mensurvei jenis makanan dan minuman sehat apa yang paling dibutuhkan konsumen merupakan analisis untuk menjawab masalah pokok ekonomi modern "What" (barang apa yang harus diproduksi).'
+      },
+      {
+        no: 16,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Lembaga Keluarga',
+        indikator: 'Menentukan dasar keharmonisan dan kehangatan dalam hubungan antaranggota keluarga.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <p>Keluarga merupakan lembaga sosial terkecil dalam masyarakat yang berperan besar dalam membentuk karakter, rasa aman, serta kepribadian seorang anak sejak usia dini.</p>
+        `,
+        question: 'Dasar utama terciptanya keharmonisan dan kehangatan dalam hubungan antaranggota keluarga adalah ....',
+        options: [
+          { key: 'A', text: 'Keterbukaan dan komunikasi yang baik antaranggota keluarga' },
+          { key: 'B', text: 'Kekayaan materi yang berlimpah tanpa adanya aturan bersama' },
+          { key: 'C', text: 'Kebebasan mutlak bagi setiap anggota keluarga tanpa saling peduli' },
+          { key: 'D', text: 'Persaingan prestasi antaranggota keluarga di dalam rumah' }
+        ],
+        correctKey: 'A',
+        explanation: 'Keharmonisan dan kehangatan keluarga dibangun di atas keterbukaan, saling menghargai, serta komunikasi yang efektif dan penuh kasih sayang antaranggota keluarga.'
+      },
+      {
+        no: 17,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Fungsi Proteksi Keluarga',
+        indikator: 'Menjelaskan bentuk perwujudan fungsi perlindungan/proteksi dalam keluarga.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-blue-100">
+            <p class="text-slate-700">"Orang tua selalu memastikan lingkungan rumah aman dan nyaman, mendampingi anak saat belajar, serta memberikan dukungan emosional ketika anak merasa sedih atau takut."</p>
+          </div>
+        `,
+        question: 'Sikap orang tua pada kasus tersebut merupakan perwujudan fungsi proteksi (perlindungan) dalam keluarga, yaitu ....',
+        options: [
+          { key: 'A', text: 'Menjaga keamanan fisik dan kesehatan mental anggota keluarga' },
+          { key: 'B', text: 'Mewariskan harta kekayaan dan status sosial keluarga' },
+          { key: 'C', text: 'Mengajarkan cara mencari keuntungan dalam berdagang' },
+          { key: 'D', text: 'Mengenalkan adat istiadat masyarakat luar daerah' }
+        ],
+        correctKey: 'A',
+        explanation: 'Fungsi proteksi (perlindungan) bertujuan memberikan rasa aman dan perlindungan baik secara fisik (kesehatan, tempat tinggal aman) maupun mental/psikologis kepada seluruh anggota keluarga.'
+      },
+      {
+        no: 18,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Konsep Dasar Sejarah',
+        indikator: 'Menjelaskan pengertian unsur waktu (tempus) dalam kajian sejarah.',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <p>Setiap peristiwa sejarah yang terjadi di masa lampau tidak dapat dilepaskan dari dimensi <strong>ruang (<em>spatium</em>)</strong> dan <strong>waktu (<em>tempus</em>)</strong> yang menjadi batas peristiwa tersebut berlangsung.</p>
+        `,
+        question: 'Pengertian unsur waktu (<em>tempus</em>) dalam kajian ilmu sejarah adalah ....',
+        options: [
+          { key: 'A', text: 'Tempat atau lokasi geografis berlangsungnya suatu kejadian' },
+          { key: 'B', text: 'Masa lampau terjadinya suatu peristiwa bersejarah secara kronologis' },
+          { key: 'C', text: 'Pelaku utama yang menggerakkan perubahan dalam masyarakat' },
+          { key: 'D', text: 'Catatatan ramalan kejadian yang belum terjadi di masa depan' }
+        ],
+        correctKey: 'B',
+        explanation: 'Unsur waktu (tempus) menunjukkan kapan peristiwa sejarah tersebut terjadi di masa lampau secara kronologis (urutan waktu).'
+      },
+      {
+        no: 19,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Unsur Utama Sejarah',
+        indikator: 'Menyebutkan tiga unsur utama terikat dalam peristiwa sejarah.',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border-l-4 border-amber-500">
+            <p class="text-slate-700">"Pada tanggal <strong>17 Agustus 1945</strong>, bertempat di <strong>Jalan Pegangsaan Timur No. 56 Jakarta</strong>, <strong>Ir. Soekarno</strong> didampingi <strong>Drs. Moh. Hatta</strong> membacakan teks Proklamasi Kemerdekaan Indonesia."</p>
+          </div>
+        `,
+        question: 'Tiga unsur utama yang selalu terikat dalam setiap peristiwa sejarah seperti kutipan di atas adalah ....',
+        options: [
+          { key: 'A', text: 'Ruang, Waktu, dan Manusia' },
+          { key: 'B', text: 'Ekonomi, Politik, dan Budaya' },
+          { key: 'C', text: 'Masa lalu, Masa kini, dan Masa depan' },
+          { key: 'D', text: 'Fakta, Opini, dan Mitos' }
+        ],
+        correctKey: 'A',
+        explanation: 'Tiga unsur utama sejarah adalah Manusia (pelaku: Soekarno-Hatta), Ruang (tempat: Jl. Pegangsaan Timur No. 56 Jakarta), dan Waktu (kapan: 17 Agustus 1945).'
+      },
+      {
+        no: 20,
+        type: 'PG',
+        typeName: 'Pilihan Ganda',
+        materi: 'Letak Astronomis Indonesia',
+        indikator: 'Menentukan koordinat letak astronomis Indonesia secara tepat dan akurat.',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-7">
+              <p>Secara astronomis, wilayah kepulauan Indonesia dilalui oleh garis khatulistiwa (0°) dan berada pada belahan bumi bagian timur sehingga memiliki iklim tropis serta terbagi menjadi tiga zona waktu (WIB, WITA, WIT).</p>
+            </div>
+            <div class="sm:col-span-5 bg-white rounded-xl p-2.5 border border-blue-100 text-center">
+              <svg viewBox="0 0 220 95" class="w-full h-auto">
+                <rect x="25" y="15" width="170" height="65" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                <line x1="15" y1="36" x2="205" y2="36" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <text x="110" y="11" font-size="8" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Batas Lintang Utara (LU)</text>
+                <text x="110" y="90" font-size="8" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Batas Lintang Selatan (LS)</text>
+                <text x="20" y="52" font-size="8" text-anchor="end" font-weight="bold" fill="#1d4ed8">BT</text>
+                <text x="200" y="52" font-size="8" text-anchor="start" font-weight="bold" fill="#1d4ed8">BT</text>
+              </svg>
+            </div>
+          </div>
+        `,
+        question: 'Koordinat letak astronomis wilayah Indonesia yang tepat dan akurat adalah ....',
+        options: [
+          { key: 'A', text: '6°LS – 11°LU dan 95°BB – 141°BB' },
+          { key: 'B', text: '6°LU – 11°LS dan 95°BT – 141°BT' },
+          { key: 'C', text: '11°LU – 6°LS dan 90°BT – 140°BT' },
+          { key: 'D', text: '6°LU – 11°LU dan 95°BT – 141°BB' }
+        ],
+        correctKey: 'B',
+        explanation: 'Letak astronomis Indonesia berada di antara 6° Lintang Utara (LU) – 11° Lintang Selatan (LS) dan 95° Bujur Timur (BT) – 141° Bujur Timur (BT).'
+      },
+
+      // --- BAGIAN II: PILIHAN GANDA KOMPLEKS / PGK (No. 21 - 25 | Skor per soal: 2) ---
+      {
+        no: 21,
+        type: 'PGK',
+        typeName: 'PG Kompleks',
+        materi: 'Kelangkaan Alat Pemuas Kebutuhan',
+        indikator: 'Memilih beberapa upaya yang tepat dan rasional untuk mengatasi kelangkaan.',
+        level: 'L3 (C4)',
+        score: 2,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-amber-200">
+            <p class="font-semibold text-slate-800">Kasus Kelangkaan Sumber Daya:</p>
+            <p class="text-slate-700 mt-1">"Musim kemarau panjang menyebabkan debit air bersih di beberapa wilayah menurun drastis, sementara kebutuhan air warga untuk keperluan rumah tangga terus meningkat."</p>
+          </div>
+        `,
+        question: 'Upaya rasional dan tepat yang dapat dilakukan masyarakat untuk mengatasi masalah kelangkaan tersebut adalah ....',
+        options: [
+          { key: 'A', text: 'Menggunakan sumber daya alam secara hemat dan bijaksana' },
+          { key: 'B', text: 'Mencari dan memanfaatkan barang pengganti (substitusi) yang tersedia' },
+          { key: 'C', text: 'Mengeksploitasi sumber daya secara berlebihan demi persediaan pribadi' },
+          { key: 'D', text: 'Menyusun skala prioritas kebutuhan dari yang paling mendesak' }
+        ],
+        correctKeys: ['A', 'B', 'D'],
+        explanation: 'Upaya rasional mengatasi kelangkaan adalah menghemat penggunaan sumber daya (A), mencari barang pengganti/substitusi (B), dan menyusun skala prioritas kebutuhan (D). Mengeksploitasi berlebihan (C) justru memperparah kelangkaan.'
+      },
+      {
+        no: 22,
+        type: 'PGK',
+        typeName: 'PG Kompleks',
+        materi: 'Fungsi Afeksi & Sosialisasi',
+        indikator: 'Menganalisis bentuk tindakan yang mencerminkan fungsi afeksi dan sosialisasi keluarga.',
+        level: 'L2 (C3)',
+        score: 2,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-blue-100">
+            <p class="text-slate-700">"Dalam kehidupan sehari-hari, ayah dan ibu membiasakan anak-anak berdoa sebelum makan, mendengarkan keluh kesah anak dengan penuh kasih sayang, serta mengajarkan tata krama dan sopan santun saat berbicara dengan orang lain."</p>
+          </div>
+        `,
+        question: 'Tindakan yang mencerminkan pelaksanaan fungsi afeksi dan sosialisasi dalam keluarga ditunjukkan oleh pernyataan ....',
+        options: [
+          { key: 'A', text: 'Meneruskan nilai-nilai moral, agama, dan norma sosial kepada anak' },
+          { key: 'B', text: 'Memberikan kasih sayang, perhatian, dan merawat kondisi batin anak' },
+          { key: 'C', text: 'Membiarkan anak tumbuh tanpa aturan maupun perhatian emosional' },
+          { key: 'D', text: 'Membimbing anak belajar bersosialisasi dan berinteraksi dengan lingkungan' }
+        ],
+        correctKeys: ['A', 'B', 'D'],
+        explanation: 'Fungsi afeksi diwujudkan melalui kasih sayang dan perhatian batin (B), sedangkan fungsi sosialisasi diwujudkan melalui penanaman nilai/norma (A) dan bimbingan berinteraksi dengan masyarakat (D).'
+      },
+      {
+        no: 23,
+        type: 'PGK',
+        typeName: 'PG Kompleks',
+        materi: 'Dampak Letak Geologis',
+        indikator: 'Mengidentifikasi beberapa akibat langsung dari posisi geologis Indonesia.',
+        level: 'L3 (C4)',
+        score: 2,
+        stimulus: `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-7">
+              <p>Secara geologis, kepulauan Indonesia terletak pada zona pertemuan tiga lempeng tektonik aktif dunia, yaitu <strong>Lempeng Indo-Australia, Lempeng Eurasia, dan Lempeng Pasifik</strong>, serta dilalui dua jalur pegunungan muda dunia.</p>
+            </div>
+            <div class="sm:col-span-5 bg-white p-2.5 rounded-xl border border-blue-100">
+              <svg viewBox="0 0 220 95" class="w-full h-auto">
+                <rect x="8" y="8" width="204" height="79" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+                <path d="M20 65 Q 110 35 200 55" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+                <path d="M140 15 Q 155 50 135 82" stroke="#ea580c" stroke-width="2.5" fill="none"/>
+                <text x="25" y="25" font-size="8" font-weight="bold" fill="#7f1d1d">Lempeng Eurasia</text>
+                <text x="25" y="80" font-size="8" font-weight="bold" fill="#991b1b">Lempeng Indo-Australia</text>
+                <text x="152" y="30" font-size="8" font-weight="bold" fill="#9a3412">Pasifik</text>
+              </svg>
+            </div>
+          </div>
+        `,
+        question: 'Akibat langsung dari kondisi letak geologis Indonesia tersebut adalah ....',
+        options: [
+          { key: 'A', text: 'Wilayah Indonesia dilalui jalur pegunungan api aktif dunia (Ring of Fire)' },
+          { key: 'B', text: 'Indonesia terbebas sepenuhnya dari bencana alam tektonik maupun vulkanik' },
+          { key: 'C', text: 'Memiliki tingkat kerawanan yang tinggi terhadap gempa bumi tektonik dan vulkanik' },
+          { key: 'D', text: 'Kaya akan berbagai jenis barang tambang dan sumber daya mineral' }
+        ],
+        correctKeys: ['A', 'C', 'D'],
+        explanation: 'Pertemuan tiga lempeng tektonik menyebabkan Indonesia dilalui Ring of Fire (A), rawan gempa tektonik/vulkanik (C), serta kaya barang tambang dan mineral akibat aktivitas magma (D).'
+      },
+      {
+        no: 24,
+        type: 'PGK',
+        typeName: 'PG Kompleks',
+        materi: 'Prinsip & Motif Ekonomi Rasional',
+        indikator: 'Memilih beberapa perilaku konsumsi yang sesuai dengan prinsip ekonomi rasional.',
+        level: 'L3 (C4)',
+        score: 2,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-emerald-100">
+            <p class="text-slate-700">"Daniel adalah pelajar kelas VII yang menerima uang saku bulanan dari orang tuanya. Ia ingin membeli perlengkapan sekolah yang dibutuhkan sekaligus menyisihkan sebagian uangnya untuk masa depan."</p>
+          </div>
+        `,
+        question: 'Perilaku konsumsi Daniel yang sesuai dengan prinsip ekonomi rasional ditunjukkan oleh tindakan ....',
+        options: [
+          { key: 'A', text: 'Membuat daftar skala prioritas kebutuhan sebelum berbelanja' },
+          { key: 'B', text: 'Membeli semua barang mewah yang sedang tren tanpa mempertimbangkan manfaat' },
+          { key: 'C', text: 'Membandingkan harga dan kualitas barang di beberapa toko sebelum membeli' },
+          { key: 'D', text: 'Menyisihkan sebagian uang saku untuk ditabung sebagai dana cadangan' }
+        ],
+        correctKeys: ['A', 'C', 'D'],
+        explanation: 'Prinsip ekonomi dalam konsumsi dilakukan dengan menyusun skala prioritas (A), membandingkan harga dan kualitas agar memperoleh nilai guna optimal (C), serta menabung (D).'
+      },
+      {
+        no: 25,
+        type: 'PGK',
+        typeName: 'PG Kompleks',
+        materi: 'Pembelajaran Sejarah Keluarga',
+        indikator: 'Menentukan nilai dan manfaat penting dari mempelajari sejarah keluarga.',
+        level: 'L2 (C3)',
+        score: 2,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-indigo-100">
+            <p class="text-slate-700">"Saat libur akhir pekan, Clara bersama orang tuanya menyusun bagan silsilah keluarga besar dan mendengarkan cerita perjuangan kakek dan neneknya dalam membangun keluarga di masa lalu."</p>
+          </div>
+        `,
+        question: 'Nilai dan manfaat penting yang diperoleh dari mempelajari sejarah keluarga adalah ....',
+        options: [
+          { key: 'A', text: 'Meneladani nilai-nilai perjuangan, kerja keras, dan keteladanan leluhur' },
+          { key: 'B', text: 'Menjadikan masa lalu sebagai alasan untuk membanggakan diri secara berlebihan' },
+          { key: 'C', text: 'Menjadi panduan bersikap bijak dalam menghadapi tantangan kehidupan masa kini' },
+          { key: 'D', text: 'Mempererat tali silaturahmi dan rasa kebersamaan antaranggota keluarga besar' }
+        ],
+        correctKeys: ['A', 'C', 'D'],
+        explanation: 'Mempelajari sejarah keluarga bermanfaat untuk meneladani nilai perjuangan leluhur (A), menjadi cerminan/panduan bersikap bijak di masa kini (C), serta mempererat silaturahmi keluarga besar (D).'
+      },
+
+      // --- BAGIAN III: ISIAN SINGKAT (No. 26 - 30 | Skor per soal: 1) ---
+      {
+        no: 26,
+        type: 'ISIAN',
+        typeName: 'Isian Singkat',
+        materi: 'Lembaga Keluarga & Sosialisasi',
+        indikator: 'Melengkapi istilah peran keluarga sebagai unit sosial pertama anak.',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <p>"Setiap individu lahir dan tumbuh pertama kali di lingkungan keluarga sebelum mengenal lingkungan sekolah maupun masyarakat luas."</p>
+        `,
+        question: 'Keluarga merupakan unit sosial ... dalam masyarakat yang menjadi tempat pertama bagi anak untuk belajar berinteraksi.',
+        acceptedAnswers: ['terkecil', 'pertama', 'dasar'],
+        displayAnswer: 'terkecil / pertama / dasar',
+        explanation: 'Keluarga merupakan unit sosial terkecil (pertama / dasar) dalam struktur masyarakat tempat anak pertama kali mengalami proses sosialisasi.'
+      },
+      {
+        no: 27,
+        type: 'ISIAN',
+        typeName: 'Isian Singkat',
+        materi: 'Konsep Lokasi Absolut',
+        indikator: 'Menyebutkan istilah lokasi yang didasarkan pada garis lintang dan bujur.',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <p>"Letak Kota Jakarta berada pada koordinat <strong>6°12' LS dan 106°48' BT</strong> yang posisinya tidak akan berubah meskipun kondisi wilayah sekitarnya berkembang."</p>
+        `,
+        question: 'Istilah konsep lokasi yang didasarkan pada koordinat garis lintang dan garis bujur disebut lokasi ....',
+        acceptedAnswers: ['absolut'],
+        displayAnswer: 'absolut',
+        explanation: 'Lokasi yang berpedoman pada garis astronomis (lintang dan bujur) yang bersifat tetap disebut lokasi absolut.'
+      },
+      {
+        no: 28,
+        type: 'ISIAN',
+        typeName: 'Isian Singkat',
+        materi: 'Tahapan Sosialisasi',
+        indikator: 'Menyebutkan nama tahap sosialisasi paling awal dalam keluarga.',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <p>"Pada masa balita hingga anak-anak, orang tua mengajarkan cara berbicara, makan, berdoa, serta nilai sopan santun dasar di dalam rumah."</p>
+        `,
+        question: 'Tahap sosialisasi paling awal yang dialami seorang anak di dalam lingkungan keluarga disebut sosialisasi ....',
+        acceptedAnswers: ['primer'],
+        displayAnswer: 'primer',
+        explanation: 'Sosialisasi primer adalah tahap sosialisasi pertama yang dijalani individu semasa kecil di dalam lingkungan keluarga.'
+      },
+      {
+        no: 29,
+        type: 'ISIAN',
+        typeName: 'Isian Singkat',
+        materi: 'Pengelompokan Kebutuhan',
+        indikator: 'Menentukan kategori kebutuhan manusia untuk rekreasi/hiburan.',
+        level: 'L1 (C2)',
+        score: 1,
+        stimulus: `
+          <p>"Setelah menjalani ujian semester selama seminggu penuh, keluarga Pak Budi berwisata ke taman hiburan untuk menyegarkan pikiran dan batin."</p>
+        `,
+        question: 'Berdasarkan sifatnya atau tingkat intensitasnya, kegiatan rekreasi atau hiburan termasuk dalam kategori kebutuhan ....',
+        acceptedAnswers: ['rohani', 'sekunder'],
+        displayAnswer: 'rohani / sekunder',
+        explanation: 'Berdasarkan sifatnya, rekreasi memenuhi ketenangan jiwa sehingga termasuk kebutuhan rohani; sedangkan berdasarkan intensitasnya termasuk kebutuhan sekunder.'
+      },
+      {
+        no: 30,
+        type: 'ISIAN',
+        typeName: 'Isian Singkat',
+        materi: 'Interaksi Sosial',
+        indikator: 'Menyebutkan istilah tindakan timbal balik antarindividu atau kelompok.',
+        level: 'L1 (C1)',
+        score: 1,
+        stimulus: `
+          <p>"Di kelas VII, terjadi diskusi aktif antara guru dan siswa maupun antarkelompok belajar sehingga tercipta hubungan timbal balik yang dinamis."</p>
+        `,
+        question: 'Tindakan atau hubungan timbal balik yang dinamis antarindividu, individu dengan kelompok, maupun antarkelompok disebut ....',
+        acceptedAnswers: ['interaksi sosial', 'interaksi'],
+        displayAnswer: 'interaksi sosial',
+        explanation: 'Interaksi sosial adalah hubungan sosial yang dinamis yang menyangkut hubungan antarindividu, antarkelompok, maupun antara individu dengan kelompok.'
+      },
+
+      // --- BAGIAN IV: URAIAN / ESSAY (No. 31 - 35 | Skor per soal: 5) ---
+      {
+        no: 31,
+        type: 'URAIAN',
+        typeName: 'Uraian / Essay',
+        materi: 'Kebutuhan vs Keinginan',
+        indikator: 'Menganalisis dan menjelaskan perbedaan mendasar antara kebutuhan dan keinginan.',
+        level: 'L2 (C2)',
+        score: 5,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-blue-100">
+            <p class="font-semibold text-slate-800">Kasus Pilihan Konsumsi:</p>
+            <p class="text-slate-700 mt-1">"Setelah pulang sekolah di siang yang terik, Andi merasa sangat lapar dan haus, namun di saat yang sama ia melihat poster sepatu basket edisi terbaru yang sedang diskon di toko olahraga."</p>
+          </div>
+        `,
+        question: 'Analisislah dan jelaskan perbedaan mendasar antara kebutuhan dan keinginan dalam kehidupan manusia berdasarkan kasus tersebut!',
+        keywords: ['mutlak', 'kelangsungan hidup', 'tambahan', 'tidak mengancam', 'wajib', 'lapar', 'sepatu'],
+        idealAnswer: 'Kebutuhan adalah segala sesuatu yang mutlak (wajib) harus dipenuhi demi menjaga kelangsungan hidup dan fungsi manusia secara wajar (contoh: makanan dan minuman saat Andi lapar dan haus), sedangkan keinginan adalah pemuas tambahan yang bersifat tidak wajib dan apabila tidak terpenuhi tidak akan mengancam kelangsungan hidup manusia (contoh: sepatu basket edisi terbaru).',
+        rubric: 'Skor 5: Menjelaskan definisi kebutuhan & keinginan secara lengkap, membedakan dampaknya terhadap kelangsungan hidup, serta mengaitkan contoh kasus Andi. Skor 3-4: Menjelaskan perbedaan inti tanpa contoh kasus lengkap. Skor 1-2: Menyebutkan definisi singkat.'
+      },
+      {
+        no: 32,
+        type: 'URAIAN',
+        typeName: 'Uraian / Essay',
+        materi: 'Dampak Erupsi Vulkanik',
+        indikator: 'Menjelaskan faktor penyebab suburnya tanah di kawasan lereng gunung api aktif.',
+        level: 'L3 (C4)',
+        score: 5,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-emerald-100">
+            <p class="text-slate-700">"Kawasan lereng Gunung Bromo dan Gunung Merapi dikenal sebagai sentra penghasil sayuran dan buah-buahan yang sangat subur meskipun wilayah tersebut berada di zona gunung api aktif."</p>
+          </div>
+        `,
+        question: 'Jelaskan faktor utama yang menyebabkan tanah di kawasan lereng gunung api aktif menjadi sangat subur pasca terjadinya erupsi vulkanik!',
+        keywords: ['abu vulkanik', 'unsur hara', 'mineral', 'melapuk', 'pelapukan', 'tanah vulkanik', 'subur'],
+        idealAnswer: 'Aktivitas erupsi gunung berapi mengeluarkan material piroklastik berupa abu vulkanik yang kaya akan mineral dan unsur hara. Setelah mengalami proses pelapukan fisik dan kimiawi dalam jangka waktu tertentu, abu vulkanik tersebut berubah menjadi tanah vulkanik (andosol) yang sangat gembur dan subur bagi pertanian.',
+        rubric: 'Skor 5: Menyebutkan keluaran abu vulkanik kaya mineral/unsur hara serta proses pelapukan menjadi tanah vulkanik subur. Skor 3-4: Menyebutkan abu vulkanik dan unsur hara tanpa menjelaskan pelapukan. Skor 1-2: Menjawab secara umum.'
+      },
+      {
+        no: 33,
+        type: 'URAIAN',
+        typeName: 'Uraian / Essay',
+        materi: 'Periodisasi Sejarah',
+        indikator: 'Menguraikan perbedaan antara masa praaksara dan masa sejarah secara rinci.',
+        level: 'L2 (C2)',
+        score: 5,
+        stimulus: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white p-3 rounded-xl border border-amber-100">
+            <div class="p-2.5 rounded-lg bg-amber-50/70">
+              <div class="text-xs font-bold text-amber-800">Peninggalan A (Masa Praaksara)</div>
+              <p class="text-xs text-slate-700 mt-1">Temuan kapak genggam dari batu dan tulang belulang di gua purba tanpa tulisan.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-blue-50/70">
+              <div class="text-xs font-bold text-blue-800">Peninggalan B (Masa Sejarah)</div>
+              <p class="text-xs text-slate-700 mt-1">Temuan Prasasti Yupa bertuliskan huruf Pallawa dari Kerajaan Kutai.</p>
+            </div>
+          </div>
+        `,
+        question: 'Uraikan perbedaan mendasar antara masa praaksara dan masa sejarah secara rinci!',
+        keywords: ['sebelum', 'mengenal tulisan', 'setelah', 'artefak', 'prasasti', 'tertulis', 'fosil'],
+        idealAnswer: 'Masa praaksara (nirleka) adalah kurun waktu kehidupan manusia sebelum mengenal tulisan sehingga sumber sejarahnya hanya berasal dari benda peninggalan/artefak dan fosil. Sementara itu, masa sejarah adalah kurun waktu kehidupan manusia setelah mengenal tulisan sehingga jejak kehidupannya dapat diketahui melalui sumber tertulis (seperti prasasti, naskah kuno, dan kitab) maupun benda peninggalan.',
+        rubric: 'Skor 5: Menjelaskan batas waktu (sebelum vs setelah mengenal tulisan) beserta perbedaan jenis sumber peninggalannya (artefak/fosil vs prasasti/sumber tertulis). Skor 3-4: Menjelaskan perbedaan kenal tulisan saja. Skor 1-2: Jawaban kurang lengkap.'
+      },
+      {
+        no: 34,
+        type: 'URAIAN',
+        typeName: 'Uraian / Essay',
+        materi: 'Keterkaitan Kegiatan Ekonomi',
+        indikator: 'Menjelaskan hubungan saling ketergantungan antara produksi, distribusi, dan konsumsi.',
+        level: 'L3 (C4)',
+        score: 5,
+        stimulus: `
+          <div class="bg-white p-3.5 rounded-xl border border-blue-100 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold">
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800">1. Petani Padi di Desa</span>
+            <i class="fa-solid fa-arrow-right text-blue-500"></i>
+            <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800">2. Agen / Pedagang Beras</span>
+            <i class="fa-solid fa-arrow-right text-blue-500"></i>
+            <span class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-800">3. Keluarga Konsumen di Kota</span>
+          </div>
+        `,
+        question: 'Jelaskan hubungan saling ketergantungan antara kegiatan produksi, distribusi, dan konsumsi dalam perekonomian masyarakat!',
+        keywords: ['produksi', 'menghasilkan', 'distribusi', 'menyalurkan', 'konsumsi', 'memanfaatkan', 'siklus', 'ketergantungan'],
+        idealAnswer: 'Kegiatan produksi menghasilkan barang dan jasa untuk memenuhi kebutuhan; kegiatan distribusi berperan menyalurkan barang dari produsen agar sampai ke tangan masyarakat; dan kegiatan konsumsi memanfaatkan atau menghabiskan nilai guna barang tersebut. Ketiganya membentuk siklus ekonomi yang saling bergantung—tanpa distribusi barang produksi tidak sampai ke konsumen, dan tanpa konsumsi kegiatan produksi akan terhenti.',
+        rubric: 'Skor 5: Menjelaskan peran masing-masing (produksi, distribusi, konsumsi) dan menjelaskan alur ketergantungan/siklus di antara ketiganya. Skor 3-4: Menjelaskan definisi ketiganya tanpa hubungan ketergantungan. Skor 1-2: Menyebutkan sebagian.'
+      },
+      {
+        no: 35,
+        type: 'URAIAN',
+        typeName: 'Uraian / Essay',
+        materi: 'Kelangkaan Ekonomi',
+        indikator: 'Menjelaskan definisi dan konsep kelangkaan ekonomi dalam kehidupan manusia.',
+        level: 'L2 (C2)',
+        score: 5,
+        stimulus: `
+          <div class="p-3 bg-white rounded-xl border border-rose-100">
+            <p class="text-slate-700">"Antrean panjang warga terjadi di pangkalan gas LPG 3 kg dan tangki air bersih karena pasokan yang tersedia terbatas sementara permintaan rumah tangga melonjak tajam."</p>
+          </div>
+        `,
+        question: 'Jelaskan definisi dan konsep kelangkaan (<em>scarcity</em>) dalam ilmu ekonomi berdasarkan fenomena tersebut!',
+        keywords: ['ketidakseimbangan', 'kebutuhan', 'tidak terbatas', 'alat pemuas', 'terbatas', 'sumber daya', 'prioritas'],
+        idealAnswer: 'Kelangkaan (scarcity) adalah kondisi ketidakseimbangan dalam ekonomi di mana kebutuhan dan keinginan manusia yang sifatnya tidak terbatas dihadapkan pada ketersediaan sumber daya dan alat pemuas kebutuhan yang jumlahnya terbatas, sehingga manusia harus membuat pilihan dan skala prioritas.',
+        rubric: 'Skor 5: Menjelaskan konsep ketidakseimbangan antara kebutuhan manusia yang tidak terbatas dengan alat pemuas/sumber daya yang terbatas serta perlunya pilihan/prioritas. Skor 3-4: Menjelaskan kebutuhan tidak terbatas vs barang terbatas. Skor 1-2: Definisi singkat.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & GAMIFICATION BADGES
+    // =========================================================================
+    let appState = {
+      studentName: '',
+      studentClass: 'VII-A',
+      absentNo: '',
+      mode: 'FULL', // 'FULL' | 'PG' | 'PGK' | 'ISIAN' | 'URAIAN'
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {}, // { [qNo]: 'A' | ['A','B','D'] | 'text' }
+      doubts: {},  // { [qNo]: true }
+      timerSeconds: 90 * 60,
+      timerInterval: null,
+      timerPaused: false,
+      xp: parseInt(localStorage.getItem('mpi_ips7_xp') || '0', 10),
+      badges: JSON.parse(localStorage.getItem('mpi_ips7_badges') || '[]')
+    };
+
+    const BADGES_META = [
+      { id: 'PG_MASTER', title: 'Penjelajah PG', desc: 'Selesaikan Sesi Pilihan Ganda', icon: 'fa-compass', color: 'emerald' },
+      { id: 'PGK_ANALYST', title: 'Analis Kritis HOTS', desc: 'Selesaikan Sesi PG Kompleks', icon: 'fa-brain', color: 'purple' },
+      { id: 'CONCEPT_PRO', title: 'Pakar Konsep IPS', desc: 'Selesaikan Sesi Isian & Uraian', icon: 'fa-feather-pointed', color: 'amber' },
+      { id: 'ASA_CHAMPION', title: 'Juara ASA 1 IPS', desc: 'Raih Nilai ≥ 85 Simulasi Penuh', icon: 'fa-crown', color: 'blue' }
+    ];
+
+    // =========================================================================
+    // 4. INITIALIZATION & LOBBY UI RENDERING
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      updateGamificationUI();
+      renderKisiTable('ALL');
+
+      // Restore saved student profile if exists
+      const savedName = localStorage.getItem('mpi_ips7_name');
+      const savedClass = localStorage.getItem('mpi_ips7_class');
+      if (savedName) document.getElementById('inputStudentName').value = savedName;
+      if (savedClass) document.getElementById('inputStudentClass').value = savedClass;
+    });
+
+    function updateGamificationUI() {
+      document.getElementById('headerXpText').textContent = `${appState.xp} XP`;
+      document.getElementById('lobbyBadgeCount').innerHTML = `${appState.badges.length}/4 <span class="text-xs font-normal text-white">Lencana</span>`;
+
+      const container = document.getElementById('badgeContainer');
+      container.innerHTML = BADGES_META.map(b => {
+        const unlocked = appState.badges.includes(b.id);
+        return `
+          <div class="p-3.5 rounded-2xl border ${unlocked ? 'bg-gradient-to-br from-amber-50 to-yellow-50/70 border-amber-300 shadow-xs' : 'bg-slate-50 border-slate-200 opacity-60'} flex items-center gap-3 transition">
+            <div class="w-10 h-10 rounded-xl ${unlocked ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-200 text-slate-500'} flex items-center justify-center shrink-0">
+              <i class="fa-solid ${b.icon}"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate">${b.title}</div>
+              <div class="text-[11px] text-slate-500 leading-tight mt-0.5">${unlocked ? 'Tercapai!' : b.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. CUSTOM MODAL SYSTEM (REPLACES ALERT & CONFIRM)
+    // =========================================================================
+    function showCustomModal({ title, message, icon = 'fa-circle-info', iconBg = 'bg-blue-100 text-blue-600', buttons = [] }) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalIcon').className = `fa-solid ${icon}`;
+      document.getElementById('modalIconWrap').className = `w-12 h-12 rounded-2xl ${iconBg} flex items-center justify-center shrink-0 text-xl`;
+
+      const actionsEl = document.getElementById('modalActions');
+      actionsEl.innerHTML = '';
+      buttons.forEach(btn => {
+        const b = document.createElement('button');
+        b.textContent = btn.label;
+        b.className = btn.className || 'px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer';
+        b.onclick = () => {
+          closeCustomModal();
+          if (btn.onClick) btn.onClick();
+        };
+        actionsEl.appendChild(b);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 6. KISI-KISI MODAL LOGIC
+    // =========================================================================
+    function openKisiModal() {
+      playSound('click');
+      const modal = document.getElementById('kisiModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeKisiModal() {
+      playSound('click');
+      const modal = document.getElementById('kisiModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function filterKisi(type) {
+      playSound('click');
+      document.querySelectorAll('.kisi-filter-btn').forEach(btn => {
+        btn.className = 'kisi-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
+      });
+      event.target.className = 'kisi-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white';
+      renderKisiTable(type);
+    }
+
+    function renderKisiTable(filterType) {
+      const tbody = document.getElementById('kisiTableBody');
+      const filtered = filterType === 'ALL'
+        ? QUESTIONS_BANK
+        : QUESTIONS_BANK.filter(q => q.type === filterType);
+
+      tbody.innerHTML = filtered.map(q => `
+        <tr class="hover:bg-blue-50/40 transition">
+          <td class="p-3 text-center font-bold text-slate-800">${q.no}</td>
+          <td class="p-3 font-semibold text-slate-900">${q.materi}</td>
+          <td class="p-3 text-slate-600">${q.indikator}</td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">${q.level}</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">${q.typeName}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. START QUIZ SESSION & TIMER
+    // =========================================================================
+    function startQuizMode(mode) {
+      const nameInput = document.getElementById('inputStudentName').value.trim();
+      const classInput = document.getElementById('inputStudentClass').value;
+      const absentInput = document.getElementById('inputAbsentNo').value.trim();
+
+      if (!nameInput) {
+        playSound('click');
+        showCustomModal({
+          title: 'Nama Siswa Belum Diisi',
+          message: 'Silakan masukkan nama lengkapmu terlebih dahulu pada kotak Profil Peserta Didik sebelum memulai latihan.',
+          icon: 'fa-user-pen',
+          iconBg: 'bg-amber-100 text-amber-600',
+          buttons: [{ label: 'Siap, Isi Nama', onClick: () => document.getElementById('inputStudentName').focus() }]
+        });
+        return;
+      }
+
+      playSound('select');
+      localStorage.setItem('mpi_ips7_name', nameInput);
+      localStorage.setItem('mpi_ips7_class', classInput);
+
+      appState.studentName = nameInput;
+      appState.studentClass = classInput;
+      appState.absentNo = absentInput;
+      appState.mode = mode;
+      appState.currentIndex = 0;
+      appState.answers = {};
+      appState.doubts = {};
+      appState.timerPaused = false;
+
+      if (mode === 'FULL') {
+        appState.activeQuestions = [...QUESTIONS_BANK];
+        appState.timerSeconds = 90 * 60;
+        document.getElementById('quizModeDisplay').textContent = 'Simulasi Ujian Lengkap (35 Soal | Waktu 90 Menit)';
+        document.getElementById('btnPauseTimer').classList.add('hidden');
+      } else {
+        appState.activeQuestions = QUESTIONS_BANK.filter(q => q.type === mode);
+        const modeTitles = {
+          PG: 'Latihan Sesi 1: Pilihan Ganda (No. 1 – 20)',
+          PGK: 'Latihan Sesi 2: PG Kompleks (No. 21 – 25)',
+          ISIAN: 'Latihan Sesi 3: Isian Singkat (No. 26 – 30)',
+          URAIAN: 'Latihan Sesi 4: Uraian / Essay (No. 31 – 35)'
+        };
+        appState.timerSeconds = mode === 'PG' ? 40 * 60 : 25 * 60;
+        document.getElementById('quizModeDisplay').textContent = modeTitles[mode];
+        document.getElementById('btnPauseTimer').classList.remove('hidden');
+      }
+
+      const absentTag = absentInput ? ` • Absen ${absentInput}` : '';
+      document.getElementById('quizStudentDisplay').textContent = `${nameInput} (${classInput}${absentTag})`;
+      document.getElementById('navTotalCount').textContent = `${appState.activeQuestions.length} Soal`;
+
+      // Switch views
+      document.getElementById('viewLobby').classList.add('hidden');
+      document.getElementById('viewResult').classList.add('hidden');
+      document.getElementById('viewQuiz').classList.remove('hidden');
+      document.getElementById('btnBackLobby').classList.remove('hidden');
+
+      startTimer();
+      renderNavigationGrid();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      updateTimerDisplay();
+      appState.timerInterval = setInterval(() => {
+        if (appState.timerPaused) return;
+        appState.timerSeconds--;
+        updateTimerDisplay();
+        if (appState.timerSeconds <= 0) {
+          clearInterval(appState.timerInterval);
+          finishAndGradeQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, appState.timerSeconds) / 60);
+      const secs = Math.max(0, appState.timerSeconds) % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function toggleTimerPause() {
+      playSound('click');
+      appState.timerPaused = !appState.timerPaused;
+      const icon = document.getElementById('pauseIcon');
+      icon.className = appState.timerPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+    }
+
+    function confirmReturnLobby() {
+      playSound('click');
+      showCustomModal({
+        title: 'Kembali ke Beranda?',
+        message: 'Progres pengerjaan pada sesi ini akan direset jika kamu kembali ke halaman beranda. Lanjutkan?',
+        icon: 'fa-house',
+        iconBg: 'bg-amber-100 text-amber-600',
+        buttons: [
+          {
+            label: 'Batal',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer'
+          },
+          {
+            label: 'Ya, ke Beranda',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer',
+            onClick: returnToLobby
+          }
+        ]
+      });
+    }
+
+    function returnToLobby() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      document.getElementById('viewQuiz').classList.add('hidden');
+      document.getElementById('viewResult').classList.add('hidden');
+      document.getElementById('viewLobby').classList.remove('hidden');
+      document.getElementById('btnBackLobby').classList.add('hidden');
+      updateGamificationUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 8. RENDER QUESTION & INTERACTIVE INPUTS
+    // =========================================================================
+    function isQuestionAnswered(q) {
+      const ans = appState.answers[q.no];
+      if (q.type === 'PG') return typeof ans === 'string' && ans.length > 0;
+      if (q.type === 'PGK') return Array.isArray(ans) && ans.length > 0;
+      if (q.type === 'ISIAN' || q.type === 'URAIAN') return typeof ans === 'string' && ans.trim().length > 0;
+      return false;
+    }
+
+    function updateProgressBar() {
+      const total = appState.activeQuestions.length;
+      const answeredCount = appState.activeQuestions.filter(isQuestionAnswered).length;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById('quizProgressText').textContent = `${answeredCount} / ${total} Dijawab`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderNavigationGrid() {
+      const container = document.getElementById('navGridContainer');
+      const groups = [
+        { type: 'PG', label: 'I. Pilihan Ganda (1–20)' },
+        { type: 'PGK', label: 'II. PG Kompleks (21–25)' },
+        { type: 'ISIAN', label: 'III. Isian Singkat (26–30)' },
+        { type: 'URAIAN', label: 'IV. Uraian / Essay (31–35)' }
+      ];
+
+      let html = '';
+      groups.forEach(g => {
+        const items = appState.activeQuestions
+          .map((q, idx) => ({ q, idx }))
+          .filter(item => item.q.type === g.type);
+
+        if (items.length === 0) return;
+
+        html += `
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">${g.label}</div>
+            <div class="grid grid-cols-5 gap-2">
+              ${items.map(({ q, idx }) => {
+                const isCurrent = idx === appState.currentIndex;
+                const isDoubt = !!appState.doubts[q.no];
+                const isDone = isQuestionAnswered(q);
+
+                let btnClass = 'bg-white border border-slate-300 text-slate-700 hover:border-blue-400';
+                if (isCurrent) {
+                  btnClass = 'bg-blue-600 text-white border-blue-600 ring-3 ring-blue-500/25 shadow-xs';
+                } else if (isDoubt) {
+                  btnClass = 'bg-amber-400 text-slate-900 border-amber-500 font-extrabold';
+                } else if (isDone) {
+                  btnClass = 'bg-emerald-500 text-white border-emerald-600';
+                }
+
+                return `
+                  <button onclick="jumpToQuestion(${idx})" class="h-10 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center justify-center transition cursor-pointer ${btnClass}">
+                    ${q.no}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateProgressBar();
+    }
+
+    function renderCurrentQuestion() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q) return;
+
+      document.getElementById('qNumberBadge').textContent = `Soal No. ${q.no}`;
+      document.getElementById('qTypeBadge').textContent = q.typeName;
+      document.getElementById('qMateriBadge').innerHTML = `<i class="fa-solid fa-bookmark text-blue-500 mr-1"></i> ${q.materi}`;
+      document.getElementById('qLevelBadge').textContent = q.level;
+      document.getElementById('qScoreBadge').textContent = `Bobot: ${q.score} Poin`;
+
+      document.getElementById('qStimulusContent').innerHTML = q.stimulus;
+      document.getElementById('qQuestionText').innerHTML = q.question;
+
+      const hintEl = document.getElementById('qInstructionHint');
+      if (q.type === 'PGK') {
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+
+      const answerArea = document.getElementById('qAnswerArea');
+      const currentAns = appState.answers[q.no];
+
+      if (q.type === 'PG') {
+        answerArea.innerHTML = q.options.map(opt => {
+          const selected = currentAns === opt.key;
+          return `
+            <label onclick="selectPGOption(${q.no}, '${opt.key}')" class="flex items-start gap-3.5 p-4 rounded-2xl border-2 transition cursor-pointer ${selected ? 'border-blue-600 bg-blue-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'}">
+              <div class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-extrabold text-sm shrink-0 mt-0.5 ${selected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                ${opt.key}
+              </div>
+              <div class="text-sm sm:text-[15px] text-slate-800 font-medium leading-relaxed pt-1 flex-1">
+                ${opt.text}
+              </div>
+              <div class="pt-1.5">
+                <i class="fa-solid ${selected ? 'fa-circle-dot text-blue-600' : 'fa-regular fa-circle text-slate-300'} text-lg"></i>
+              </div>
+            </label>
+          `;
+        }).join('');
+      } else if (q.type === 'PGK') {
+        const selectedArr = Array.isArray(currentAns) ? currentAns : [];
+        answerArea.innerHTML = `
+          <div class="text-xs font-semibold text-slate-500 mb-1">
+            Terpilih: <strong class="text-purple-700">${selectedArr.length} / 3</strong> opsi jawaban
+          </div>
+          ${q.options.map(opt => {
+            const checked = selectedArr.includes(opt.key);
+            return `
+              <label onclick="togglePGKOption(${q.no}, '${opt.key}')" class="flex items-start gap-3.5 p-4 rounded-2xl border-2 transition cursor-pointer ${checked ? 'border-purple-600 bg-purple-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-purple-300 hover:bg-slate-50'}">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-extrabold text-sm shrink-0 mt-0.5 ${checked ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                  ${opt.key}
+                </div>
+                <div class="text-sm sm:text-[15px] text-slate-800 font-medium leading-relaxed pt-1 flex-1">
+                  ${opt.text}
+                </div>
+                <div class="pt-1.5">
+                  <i class="fa-solid ${checked ? 'fa-square-check text-purple-600' : 'fa-regular fa-square text-slate-300'} text-xl"></i>
+                </div>
+              </label>
+            `;
+          }).join('')}
+        `;
+      } else if (q.type === 'ISIAN') {
+        const val = typeof currentAns === 'string' ? currentAns : '';
+        answerArea.innerHTML = `
+          <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-4 sm:p-5">
+            <label for="isianInput" class="block text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
+              Ketik Jawaban Singkatmu di Bawah Ini:
+            </label>
+            <input type="text" id="isianInput" value="${escapeHtml(val)}" oninput="handleTextAnswer(${q.no}, this.value)" placeholder="Tuliskan satu atau dua kata kunci jawaban..." class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-blue-600 bg-white text-base font-bold text-slate-900 outline-none transition" />
+            <p class="text-xs text-slate-500 mt-2"><i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Sistem mendukung pengecekan otomatis tanpa membedakan huruf besar/kecil.</p>
+          </div>
+        `;
+      } else if (q.type === 'URAIAN') {
+        const val = typeof currentAns === 'string' ? currentAns : '';
+        answerArea.innerHTML = `
+          <div class="bg-rose-50/40 border border-rose-200 rounded-2xl p-4 sm:p-5">
+            <label for="uraianInput" class="block text-xs font-bold uppercase tracking-wider text-rose-800 mb-2">
+              Uraikan Jawaban Lengkapmu Secara Jelas & Runtut:
+            </label>
+            <textarea id="uraianInput" rows="5" oninput="handleTextAnswer(${q.no}, this.value)" placeholder="Tuliskan penjelasan lengkap sesuai pertanyaan dan stimulus di atas..." class="w-full p-4 rounded-xl border-2 border-rose-200 focus:border-blue-600 bg-white text-sm sm:text-base text-slate-900 leading-relaxed outline-none transition">${escapeHtml(val)}</textarea>
+            <div class="flex justify-between items-center text-xs text-slate-500 mt-2">
+              <span><i class="fa-solid fa-wand-magic-sparkles text-rose-500 mr-1"></i> Dievaluasi otomatis berdasarkan kata kunci konsep IPS & rubrik kisi-kisi.</span>
+              <span id="wordCountDisplay">${val.trim() ? val.trim().split(/\s+/).length : 0} kata</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Prev / Next button states
+      document.getElementById('btnPrevQ').disabled = appState.currentIndex === 0;
+      const isLast = appState.currentIndex === appState.activeQuestions.length - 1;
+      const nextBtn = document.getElementById('btnNextQ');
+      if (isLast) {
+        nextBtn.innerHTML = `<span>Selesai & Kumpulkan</span> <i class="fa-solid fa-check-double"></i>`;
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition cursor-pointer';
+        nextBtn.onclick = confirmFinishQuiz;
+      } else {
+        nextBtn.innerHTML = `<span>Selanjutnya</span> <i class="fa-solid fa-arrow-right"></i>`;
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition cursor-pointer';
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+
+      // Doubt flag button state
+      const isDoubt = !!appState.doubts[q.no];
+      document.getElementById('flagBtnText').textContent = isDoubt ? 'Hapus Tanda Ragu' : 'Tandai Ragu-Ragu';
+    }
+
+    function selectPGOption(qNo, key) {
+      playSound('select');
+      appState.answers[qNo] = key;
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    }
+
+    function togglePGKOption(qNo, key) {
+      playSound('select');
+      let arr = Array.isArray(appState.answers[qNo]) ? [...appState.answers[qNo]] : [];
+      if (arr.includes(key)) {
+        arr = arr.filter(k => k !== key);
+      } else {
+        if (arr.length >= 3) {
+          // Replace oldest selection so max 3 choices remain intuitive
+          arr.shift();
+        }
+        arr.push(key);
+      }
+      arr.sort();
+      appState.answers[qNo] = arr;
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    }
+
+    function handleTextAnswer(qNo, value) {
+      appState.answers[qNo] = value;
+      const wc = document.getElementById('wordCountDisplay');
+      if (wc) {
+        wc.textContent = `${value.trim() ? value.trim().split(/\s+/).length : 0} kata`;
+      }
+      renderNavigationGrid();
+    }
+
+    function navigateQuestion(step) {
+      playSound('click');
+      const nextIdx = appState.currentIndex + step;
+      if (nextIdx >= 0 && nextIdx < appState.activeQuestions.length) {
+        appState.currentIndex = nextIdx;
+        renderCurrentQuestion();
+        renderNavigationGrid();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      playSound('click');
+      appState.currentIndex = idx;
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    }
+
+    function toggleDoubtFlag() {
+      playSound('click');
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (appState.doubts[q.no]) {
+        delete appState.doubts[q.no];
+      } else {
+        appState.doubts[q.no] = true;
+      }
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 9. GRADING ENGINE & RESULT REPORT GENERATION
+    // =========================================================================
+    function confirmFinishQuiz() {
+      playSound('click');
+      const total = appState.activeQuestions.length;
+      const answered = appState.activeQuestions.filter(isQuestionAnswered).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `Kamu telah menjawab ${answered} dari ${total} soal (masih ada ${unanswered} soal belum dijawab). Apakah kamu yakin ingin mengumpulkan jawaban sekarang?`
+        : `Hebat! Seluruh ${total} soal telah terjawab. Kumpulkan jawaban sekarang untuk melihat skor dan pembahasan?`;
+
+      showCustomModal({
+        title: 'Kumpulkan Hasil Latihan?',
+        message: msg,
+        icon: 'fa-paper-plane',
+        iconBg: 'bg-emerald-100 text-emerald-600',
+        buttons: [
+          {
+            label: 'Periksa Lagi',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer'
+          },
+          {
+            label: 'Ya, Kumpulkan Sekarang',
+            className: 'px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer',
+            onClick: finishAndGradeQuiz
+          }
+        ]
+      });
+    }
+
+    let gradedResults = [];
+
+    function finishAndGradeQuiz() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      playSound('finish');
+
+      let scorePG = 0, maxPG = 0;
+      let scorePGK = 0, maxPGK = 0;
+      let scoreISIAN = 0, maxISIAN = 0;
+      let scoreURAIAN = 0, maxURAIAN = 0;
+
+      gradedResults = appState.activeQuestions.map(q => {
+        const userAns = appState.answers[q.no];
+        let earned = 0;
+        let status = 'WRONG'; // 'CORRECT' | 'PARTIAL' | 'WRONG'
+
+        if (q.type === 'PG') {
+          maxPG += q.score;
+          if (userAns === q.correctKey) {
+            earned = 1;
+            status = 'CORRECT';
+          }
+          scorePG += earned;
+        } else if (q.type === 'PGK') {
+          maxPGK += q.score;
+          const userArr = Array.isArray(userAns) ? userAns : [];
+          const correctMatches = userArr.filter(k => q.correctKeys.includes(k)).length;
+          const wrongMatches = userArr.filter(k => !q.correctKeys.includes(k)).length;
+
+          if (correctMatches === 3 && wrongMatches === 0) {
+            earned = 2;
+            status = 'CORRECT';
+          } else if (correctMatches >= 2 && wrongMatches === 0) {
+            earned = 1;
+            status = 'PARTIAL';
+          } else {
+            earned = 0;
+            status = 'WRONG';
+          }
+          scorePGK += earned;
+        } else if (q.type === 'ISIAN') {
+          maxISIAN += q.score;
+          const cleanUser = (typeof userAns === 'string' ? userAns : '').trim().toLowerCase();
+          const isMatch = cleanUser.length > 0 && q.acceptedAnswers.some(acc => cleanUser.includes(acc.toLowerCase()));
+          if (isMatch) {
+            earned = 1;
+            status = 'CORRECT';
+          }
+          scoreISIAN += earned;
+        } else if (q.type === 'URAIAN') {
+          maxURAIAN += q.score;
+          const cleanUser = (typeof userAns === 'string' ? userAns : '').trim().toLowerCase();
+          if (cleanUser.length >= 12) {
+            const matchedKw = q.keywords.filter(kw => cleanUser.includes(kw.toLowerCase())).length;
+            if (matchedKw >= 4) earned = 5;
+            else if (matchedKw === 3) earned = 4;
+            else if (matchedKw === 2) earned = 3;
+            else if (matchedKw === 1) earned = 2;
+            else earned = 1;
+          } else if (cleanUser.length > 0) {
+            earned = 1;
+          }
+          status = earned >= 4 ? 'CORRECT' : (earned >= 2 ? 'PARTIAL' : 'WRONG');
+          scoreURAIAN += earned;
+        }
+
+        return { question: q, userAns, earned, status };
+      });
+
+      const totalEarned = scorePG + scorePGK + scoreISIAN + scoreURAIAN;
+      const totalMax = maxPG + maxPGK + maxISIAN + maxURAIAN;
+      const finalScale100 = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+
+      // Predicate
+      let predicate = 'Perlu Bimbingan';
+      if (finalScale100 >= 88) predicate = 'Sangat Baik (Istimewa)';
+      else if (finalScale100 >= 75) predicate = 'Baik (Tuntas KKM)';
+      else if (finalScale100 >= 60) predicate = 'Cukup';
+
+      // Award XP & Badges
+      const earnedXp = totalEarned * 15 + 50;
+      appState.xp += earnedXp;
+      localStorage.setItem('mpi_ips7_xp', String(appState.xp));
+
+      if (appState.mode === 'PG' || appState.mode === 'FULL') unlockBadge('PG_MASTER');
+      if (appState.mode === 'PGK' || appState.mode === 'FULL') unlockBadge('PGK_ANALYST');
+      if (appState.mode === 'ISIAN' || appState.mode === 'URAIAN' || appState.mode === 'FULL') unlockBadge('CONCEPT_PRO');
+      if (appState.mode === 'FULL' && finalScale100 >= 85) unlockBadge('ASA_CHAMPION');
+      updateGamificationUI();
+
+      // Populate Result View
+      document.getElementById('resStudentName').textContent = appState.studentName;
+      const absentStr = appState.absentNo ? ` • No. Presensi ${appState.absentNo}` : '';
+      document.getElementById('resMetaInfo').textContent = `Kelas ${appState.studentClass}${absentStr} • SMP Kristen Pelangi Kasih • Paket A`;
+      document.getElementById('resFinalGrade').textContent = finalScale100;
+      document.getElementById('resPredicateBadge').textContent = `Predikat: ${predicate}`;
+      document.getElementById('resRawScore').textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById('resEarnedXp').textContent = `+${earnedXp} XP`;
+
+      document.getElementById('resScorePG').textContent = maxPG > 0 ? `${scorePG} / ${maxPG}` : 'Tidak diujikan';
+      document.getElementById('resScorePGK').textContent = maxPGK > 0 ? `${scorePGK} / ${maxPGK}` : 'Tidak diujikan';
+      document.getElementById('resScoreISIAN').textContent = maxISIAN > 0 ? `${scoreISIAN} / ${maxISIAN}` : 'Tidak diujikan';
+      document.getElementById('resScoreURAIAN').textContent = maxURAIAN > 0 ? `${scoreURAIAN} / ${maxURAIAN}` : 'Tidak diujikan';
+
+      // Switch View
+      document.getElementById('viewQuiz').classList.add('hidden');
+      document.getElementById('viewResult').classList.remove('hidden');
+      filterReview('ALL');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function unlockBadge(badgeId) {
+      if (!appState.badges.includes(badgeId)) {
+        appState.badges.push(badgeId);
+        localStorage.setItem('mpi_ips7_badges', JSON.stringify(appState.badges));
+      }
+    }
+
+    function filterReview(filterType) {
+      document.querySelectorAll('.rev-filter-btn').forEach(b => {
+        b.className = 'rev-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`revFilter${filterType}`);
+      if (activeBtn) {
+        activeBtn.className = 'rev-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white cursor-pointer';
+      }
+
+      const list = gradedResults.filter(item => {
+        if (filterType === 'CORRECT') return item.status === 'CORRECT';
+        if (filterType === 'REVIEW') return item.status !== 'CORRECT';
+        return true;
+      });
+
+      const container = document.getElementById('reviewListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
+            Tidak ada soal pada kategori filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const q = item.question;
+        const badgeStyle = item.status === 'CORRECT'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : (item.status === 'PARTIAL' ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-rose-100 text-rose-800 border-rose-200');
+        const statusLabel = item.status === 'CORRECT'
+          ? `Tepat (+${item.earned}/${q.score})`
+          : (item.status === 'PARTIAL' ? `Sebagian Tepat (+${item.earned}/${q.score})` : `Perlu Review (${item.earned}/${q.score})`);
+
+        let userAnswerDisplay = '<span class="italic text-slate-400">Tidak dijawab</span>';
+        let keyAnswerDisplay = '';
+
+        if (q.type === 'PG') {
+          const optObj = q.options.find(o => o.key === item.userAns);
+          if (optObj) userAnswerDisplay = `<strong>${optObj.key}.</strong> ${optObj.text}`;
+          const keyObj = q.options.find(o => o.key === q.correctKey);
+          keyAnswerDisplay = `<strong>${keyObj.key}.</strong> ${keyObj.text}`;
+        } else if (q.type === 'PGK') {
+          if (Array.isArray(item.userAns) && item.userAns.length > 0) {
+            userAnswerDisplay = item.userAns.map(k => {
+              const o = q.options.find(opt => opt.key === k);
+              return `<div><strong>${k}.</strong> ${o ? o.text : ''}</div>`;
+            }).join('');
+          }
+          keyAnswerDisplay = q.correctKeys.map(k => {
+            const o = q.options.find(opt => opt.key === k);
+            return `<div><strong>${k}.</strong> ${o ? o.text : ''}</div>`;
+          }).join('');
+        } else if (q.type === 'ISIAN') {
+          if (item.userAns && item.userAns.trim()) userAnswerDisplay = escapeHtml(item.userAns);
+          keyAnswerDisplay = q.displayAnswer;
+        } else if (q.type === 'URAIAN') {
+          if (item.userAns && item.userAns.trim()) userAnswerDisplay = escapeHtml(item.userAns);
+          keyAnswerDisplay = q.idealAnswer;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs print-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">No. ${q.no}</span>
+                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">${q.materi}</span>
+                <span class="text-xs font-semibold text-slate-500">${q.typeName} • ${q.level}</span>
+              </div>
+              <span class="px-3 py-1 rounded-full border text-xs font-bold ${badgeStyle}">
+                ${statusLabel}
+              </span>
+            </div>
+
+            <p class="font-display font-bold text-sm sm:text-base text-slate-900">${q.question}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-500 uppercase text-[11px] mb-1">Jawaban Kamu:</div>
+                <div class="text-slate-800 space-y-1">${userAnswerDisplay}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="font-bold text-emerald-800 uppercase text-[11px] mb-1">Kunci Jawaban Kisi-Kisi:</div>
+                <div class="text-emerald-950 font-medium space-y-1">${keyAnswerDisplay}</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-blue-800"><i class="fa-solid fa-circle-info mr-1"></i> Pembahasan:</strong> ${q.explanation || q.rubric}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
